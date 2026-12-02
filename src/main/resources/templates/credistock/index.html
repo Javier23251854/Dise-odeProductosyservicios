@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="MeduDHAI conecta comercios y proveedores con pedidos, historial comercial y microcréditos integrados a la reposición de inventario." name="description"/>
+<meta content="#073b2e" name="theme-color"/>
+<meta content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+<title>MeduDHAI · Financiamiento para tu red comercial</title>
+<link href="assets/credistock-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="app.css" rel="stylesheet"/>
+<link href="product.css" rel="stylesheet"/>
+<script defer src="workspace-runtime.js"></script>
+<script defer src="workspace-observability.js"></script>
+<script defer src="workspace-a11y.js"></script>
+<script defer src="commerce-profile.js"></script>
+<script defer="" src="app.js"></script>
+<script defer src="activation.js"></script>
+<script defer src="marketplace.js"></script>
+<script defer src="financing.js"></script>
+<script defer src="conditional.js"></script>
+</head>
+<body>
+<main>
+<div class="public-site" id="welcome">
+<div class="utility-bar">
+<div class="site-container utility-bar__inner">
+<div aria-label="Perfiles MeduDHAI" class="utility-links">
+<a href="#para-comercios">Para comercios</a>
+<a href="#para-proveedores">Para proveedores</a>
+</div>
+<div class="utility-links utility-links--right">
+<a href="#seguridad">Seguridad</a>
+<a href="#faq">Centro de ayuda</a>
+<a href="#contacto">Contacto</a>
+</div>
+</div>
+</div>
+<header class="site-header">
+<div class="site-container site-header__inner">
+<a aria-label="MeduDHAI, inicio" class="brand" href="#inicio">
+<img src="/images/medudhai.jpg" class="brand-mark" alt="MeduDHAI" style="object-fit: cover; background: none; box-shadow: none; padding: 0; border: none;" />
+<span class="brand-name">MeduDHAI</span>
+</a>
+<nav aria-label="Navegación principal" class="primary-nav">
+<details class="nav-menu">
+<summary>Soluciones</summary>
+<div class="nav-dropdown">
+<a href="#soluciones"><strong>Microcréditos</strong><span>Financiamiento ligado a la operación comercial.</span></a>
+<a href="#soluciones"><strong>Pedidos e inventario</strong><span>Centraliza reposición, confirmación y trazabilidad.</span></a>
+<a href="#soluciones"><strong>Riesgo y pagos</strong><span>Evalúa, simula y registra cada etapa del crédito.</span></a>
+</div>
+</details>
+<a href="#como-funciona">Cómo funciona</a>
+<details class="nav-menu">
+<summary>Empresas</summary>
+<div class="nav-dropdown nav-dropdown--compact">
+<a href="#para-comercios">Comercios</a>
+<a href="#para-proveedores">Proveedores</a>
+<a href="#ecosistema">Entidades financieras</a>
+</div>
+</details>
+<a href="#seguridad">Seguridad</a>
+<a href="#faq">Recursos</a>
+</nav>
+<div class="header-actions" id="authNav">
+<button class="button button--ghost" data-open-login="" id="navLogin" type="button">Iniciar sesión</button>
+<a class="button button--primary" href="/onboarding/index.html">Registrar negocio</a>
+</div>
+<div class="header-actions" hidden="" id="loggedInNav">
+<button class="button button--primary" id="btnGoToPanel" type="button">Mi Panel</button>
+</div>
+<details class="mobile-nav">
+<summary aria-label="Abrir menú">Menú</summary>
+<div class="mobile-nav__panel">
+<a href="#soluciones">Soluciones</a>
+<a href="#como-funciona">Cómo funciona</a>
+<a href="#para-comercios">Para comercios</a>
+<a href="#para-proveedores">Para proveedores</a>
+<a href="#seguridad">Seguridad</a>
+<a href="#faq">Centro de ayuda</a>
+<button class="button button--ghost" data-open-login="" type="button">Iniciar sesión</button>
+<a class="button button--primary" href="/onboarding/index.html">Registrar negocio</a>
+</div>
+</details>
+</div>
+</header>
+<section class="hero-section" id="inicio">
+<div class="site-container hero-grid">
+<div class="hero-copy">
+<span class="section-kicker">PLATAFORMA B2B DE MICROCREDITOS</span>
+<h1>Financiamiento que se mueve al ritmo de tu negocio.</h1>
+<p class="hero-lead">MeduDHAI conecta comercios y proveedores para comprar mercadería, gestionar pedidos y acceder a financiamiento basado en la actividad comercial.</p>
+<div class="hero-actions">
+<a class="button button--primary button--large" href="/onboarding/index.html">Registrar mi negocio</a>
+<a class="text-link" href="#como-funciona">Conocer cómo funciona <span aria-hidden="true">→</span></a>
+</div>
+<div aria-label="Capacidades principales" class="hero-proof">
+<div><strong>01</strong><span>Pedido trazable</span></div>
+<div><strong>02</strong><span>Evaluación comercial</span></div>
+<div><strong>03</strong><span>Financiamiento integrado</span></div>
+</div>
+</div>
+<div aria-label="Flujo de financiamiento MeduDHAI" class="hero-visual">
+<div class="visual-orb visual-orb--one"></div>
+<div class="visual-orb visual-orb--two"></div>
+<div class="business-scene">
+<div class="scene-topline"><span class="scene-status-dot"></span> Ejemplo ilustrativo · datos ficticios</div>
+<div class="shop-card">
+<div aria-hidden="true" class="shop-icon">▦</div>
+<div><small>COMERCIO</small><strong>Bodega San Martín</strong><span>Reposición semanal</span></div>
+</div>
+<div class="flow-line"><span>Pedido confirmado</span></div>
+<div class="finance-card">
+<div class="finance-card__head"><span>Escenario simulado</span><span class="finance-badge">No aprobado</span></div>
+<strong>S/ 1,500</strong>
+<div class="finance-meter"><span></span></div>
+<small>Importe ficticio para ilustración; no representa aprobación ni desembolso.</small>
+</div>
+<div class="supplier-card">
+<span aria-hidden="true" class="supplier-icon">⇄</span>
+<div><small>PROVEEDOR</small><strong>Stock confirmado</strong><span>Entrega coordinada</span></div>
+<span aria-hidden="true" class="supplier-check">✓</span>
+</div>
+</div>
+<div class="floating-stat floating-stat--left"><span>Historial</span><strong>12 meses</strong></div>
+<div class="floating-stat floating-stat--right"><span>Estado</span><strong>Listo para evaluar</strong></div>
+</div>
+</div>
+</section>
+<section aria-label="Principios de MeduDHAI" class="trust-strip">
+<div class="site-container trust-strip__grid">
+<div><span class="mini-icon">✓</span><strong>Trazabilidad</strong><small>Cada acción conserva su estado y origen.</small></div>
+<div><span class="mini-icon">⌁</span><strong>Integración B2B</strong><small>Comercio, proveedor y crédito en un flujo común.</small></div>
+<div><span class="mini-icon">◈</span><strong>Evaluación</strong><small>Decisiones apoyadas en actividad comercial.</small></div>
+<div><span class="mini-icon">▣</span><strong>Seguridad</strong><small>Controles de acceso y operaciones sensibles.</small></div>
+</div>
+</section>
+<section class="content-section content-section--light" id="ecosistema">
+<div class="site-container split-intro">
+<div>
+<span class="section-kicker">UN ECOSISTEMA, TRES ACTORES</span>
+<h2>El crédito nace de una operación comercial real.</h2>
+</div>
+<p>MeduDHAI integra el ciclo de reposición de pequeños negocios con proveedores y procesos de financiamiento. El objetivo es que la información comercial acompañe cada solicitud desde el pedido hasta el pago.</p>
+</div>
+<div class="site-container audience-grid">
+<article class="audience-card audience-card--featured" id="para-comercios">
+<span class="card-number">01</span>
+<div class="audience-icon">▤</div>
+<h3>Para comercios</h3>
+<p>Centraliza pedidos, consulta tu actividad y accede a escenarios de financiamiento para reponer inventario.</p>
+<a class="text-link" href="/onboarding/index.html">Registrar comercio →</a>
+</article>
+<article class="audience-card" id="para-proveedores">
+<span class="card-number">02</span>
+<div class="audience-icon">▰</div>
+<h3>Para proveedores</h3>
+<p>Recibe solicitudes, confirma disponibilidad, gestiona catálogo y acompaña la entrega con trazabilidad.</p>
+<button class="text-link text-link--button" data-open-login="" type="button">Ingresar como proveedor →</button>
+</article>
+<article class="audience-card">
+<span class="card-number">03</span>
+<div class="audience-icon">◇</div>
+<h3>Para entidades</h3>
+<p>Consulta riesgo, controla estados, registra decisiones y supervisa el ciclo financiero desde una sola plataforma.</p>
+<button class="text-link text-link--button" data-open-login="" type="button">Acceder a la plataforma →</button>
+</article>
+</div>
+</section>
+<section class="content-section process-section" id="como-funciona">
+<div class="site-container section-heading section-heading--center">
+<span class="section-kicker">CÓMO FUNCIONA</span>
+<h2>De la reposición al financiamiento, paso a paso.</h2>
+<p>Un flujo sencillo para que la operación comercial conserve contexto antes, durante y después de la evaluación.</p>
+</div>
+<div class="site-container process-grid">
+<article><span>01</span><div class="process-icon">+</div><h3>Registra tu negocio</h3><p>Completa el onboarding y configura la relación comercial.</p></article>
+<article><span>02</span><div class="process-icon">▦</div><h3>Prepara tu pedido</h3><p>Selecciona proveedor, productos y montos de reposición.</p></article>
+<article><span>03</span><div class="process-icon">◈</div><h3>Evalúa la operación</h3><p>La plataforma organiza información comercial, riesgo y elegibilidad.</p></article>
+<article><span>04</span><div class="process-icon">S/</div><h3>Gestiona el crédito</h3><p>Simula condiciones, registra decisiones y da seguimiento al ciclo.</p></article>
+</div>
+</section>
+<section class="content-section content-section--deep" id="soluciones">
+<div class="site-container solutions-layout">
+<div class="solutions-copy">
+<span class="section-kicker section-kicker--gold">SOLUCIONES CREDISTOCK</span>
+<h2>Más que un préstamo: una capa financiera sobre tu operación.</h2>
+<p>Pedidos, proveedores, historial, riesgo y pagos trabajan sobre el mismo contexto para reducir tareas aisladas y mejorar la trazabilidad.</p>
+<button class="button button--light" data-open-login="" type="button">Explorar la plataforma</button>
+</div>
+<div class="solutions-grid">
+<article><span>01</span><h3>Pedidos e inventario</h3><p>Orquesta el abastecimiento con cantidades, revisiones y estados visibles.</p></article>
+<article><span>02</span><h3>Historial comercial</h3><p>Separa compras observadas, ventas declaradas y datos de caja según su procedencia.</p></article>
+<article><span>03</span><h3>Simulación financiera</h3><p>Explora capital, tasas, vencimientos y liquidaciones antes de formalizar decisiones.</p></article>
+<article><span>04</span><h3>Riesgo y seguimiento</h3><p>Conserva el estado de evaluaciones, ofertas, desembolsos y recepción de abonos.</p></article>
+</div>
+</div>
+</section>
+<section class="content-section security-section" id="seguridad">
+<div class="site-container security-grid">
+<div class="security-visual">
+<div class="shield-mark">C</div>
+<div class="security-ring security-ring--one"></div>
+<div class="security-ring security-ring--two"></div>
+</div>
+<div class="security-copy">
+<span class="section-kicker">SEGURIDAD DESDE EL DISEÑO</span>
+<h2>Identidad, trazabilidad y control en operaciones sensibles.</h2>
+<p>MeduDHAI incorpora autenticación, verificación adicional y separación de roles para proteger las acciones que requieren mayor control.</p>
+<div class="security-points">
+<div><strong>Autenticación reforzada</strong><span>Código TOTP para operaciones sensibles cuando está habilitado.</span></div>
+<div><strong>Roles separados</strong><span>Comercio, proveedor y entidad trabajan con permisos diferenciados.</span></div>
+<div><strong>Registro de estados</strong><span>Las transiciones críticas conservan contexto y evidencias del proceso.</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="cta-section">
+<div class="site-container cta-panel">
+<div>
+<span class="section-kicker section-kicker--gold">EMPIEZA CON TU RED COMERCIAL</span>
+<h2>Convierte la reposición de inventario en una experiencia financiera conectada.</h2>
+</div>
+<div class="cta-actions">
+<a class="button button--gold button--large" href="/onboarding/index.html">Registrar mi negocio</a>
+<button class="button button--outline-light button--large" data-open-login="" type="button">Ya tengo una cuenta</button>
+</div>
+</div>
+</section>
+<section class="content-section faq-section" id="faq">
+<div class="site-container faq-layout">
+<div class="section-heading">
+<span class="section-kicker">CENTRO DE AYUDA</span>
+<h2>Preguntas frecuentes</h2>
+<p>Una explicación rápida de cómo se organiza MeduDHAI.</p>
+</div>
+<div class="faq-list">
+<details><summary>¿MeduDHAI presta directamente el dinero?</summary><p>MeduDHAI organiza el flujo comercial y financiero de la plataforma. La fuente efectiva de fondos depende del modelo y de la entidad financiera integrada al ecosistema.</p></details>
+<details><summary>¿Qué información utiliza la evaluación?</summary><p>El sistema puede trabajar con pedidos, historial comercial, información declarada y otras fuentes autorizadas, manteniendo su procedencia diferenciada.</p></details>
+<details><summary>¿Puedo usar la plataforma como proveedor?</summary><p>Sí. Los proveedores cuentan con funciones para catálogo, confirmación de pedidos y seguimiento de operaciones vinculadas a su red comercial.</p></details>
+<details><summary>¿El sitio funciona en celular y tablet?</summary><p>Sí. El Bloque 16 incorpora una base responsive para navegación, contenidos públicos y acceso a la plataforma.</p></details>
+</div>
+</div>
+</section>
+<footer class="site-footer" id="contacto">
+<div class="site-container site-footer__grid">
+<div class="footer-brand">
+<a class="brand brand--footer" href="#inicio"><img src="/images/medudhai.jpg" class="brand-mark" alt="MeduDHAI" style="object-fit: cover; background: none; box-shadow: none; padding: 0; border: none;" /><span class="brand-name">MeduDHAI</span></a>
+<p>Infraestructura B2B para conectar comercio, abastecimiento y financiamiento.</p>
+</div>
+<div><h3>Plataforma</h3><a href="#soluciones">Soluciones</a><a href="#como-funciona">Cómo funciona</a><a href="#seguridad">Seguridad</a></div>
+<div><h3>Empresas</h3><a href="#para-comercios">Comercios</a><a href="#para-proveedores">Proveedores</a><a href="/onboarding/index.html">Registro B2B</a></div>
+<div><h3>Acceso</h3><button class="footer-link-button" data-open-login="" type="button">Iniciar sesión</button><a href="#faq">Centro de ayuda</a><a href="#contacto">Contacto</a></div>
+</div>
+<div class="site-container site-footer__bottom"><span>MeduDHAI · Bloque 16 — Front-end público</span><span>Plataforma académica de simulación financiera</span></div>
+</footer>
+<div class="login-overlay" hidden="" id="loginOverlay">
+<div aria-labelledby="loginTitle" aria-modal="true" class="login-shell" role="dialog">
+<button aria-label="Cerrar inicio de sesión" class="login-close" id="loginClose" type="button">×</button>
+<div class="login-aside">
+<a class="brand brand--light" href="#inicio"><img src="/images/medudhai.jpg" class="brand-mark" alt="MeduDHAI" style="object-fit: cover; background: none; box-shadow: none; padding: 0; border: none;" /><span class="brand-name">MeduDHAI</span></a>
+<div>
+<span class="section-kicker section-kicker--gold">ACCESO SEGURO</span>
+<h2>Tu operación comercial, en un solo espacio.</h2>
+<p>Ingresa para gestionar pedidos, financiamiento, riesgo, entregas y seguimiento.</p>
+</div>
+</div>
+<div class="login-form-container" style="display: flex; flex-direction: column; width: 100%;">
+<form class="login-form" id="loginForm">
+<div class="login-form__heading">
+<span class="section-kicker">BIENVENIDO</span>
+<h2 id="loginTitle">Ingresa a tu espacio</h2>
+<p>Usa tus credenciales seguras.</p>
+</div>
+<label>Usuario<input autocomplete="username" name="username" required=""/></label>
+<label>Contraseña<input autocomplete="current-password" name="password" required="" type="password"/></label>
+<button class="button button--primary button--full" type="submit">Continuar</button>
+</form>
+<form class="login-form" hidden="" id="loginOtpForm">
+<div class="login-form__heading">
+<span class="section-kicker">VERIFICACIÓN</span>
+<h2>Código de Seguridad</h2>
+<p>Hemos enviado un código a tu correo.</p>
+</div>
+<label>Código OTP</label>
+<div class="otp-group" id="loginOtpGroup">
+<input inputmode="numeric" maxlength="1" required="" type="text"/>
+<input inputmode="numeric" maxlength="1" required="" type="text"/>
+<input inputmode="numeric" maxlength="1" required="" type="text"/>
+<input inputmode="numeric" maxlength="1" required="" type="text"/>
+<input inputmode="numeric" maxlength="1" required="" type="text"/>
+<input inputmode="numeric" maxlength="1" required="" type="text"/>
+</div>
+<input id="loginOtpHidden" name="otp" type="hidden"/>
+<div id="loginTotpGroup" hidden><label for="loginTotp">Código de tu autenticador TOTP</label><input id="loginTotp" name="totp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" disabled/><p class="muted">Introduce los seis dígitos de tu aplicación de autenticación, además del código enviado por correo.</p></div>
+<button class="button button--primary button--full" type="submit">Ingresar</button>
+<button class="button button--light button--full" id="btnResendLoginOtp" style="margin-top: 10px;" type="button">Reenviar código</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div hidden="" id="workspace"><header class="workspace-header">
+<a aria-label="MeduDHAI, volver al inicio" class="brand brand--workspace" href="/credistock/index.html">
+<img src="/images/medudhai.jpg" class="brand-mark" alt="MeduDHAI" style="object-fit: cover; background: none; box-shadow: none; padding: 0; border: none;" />
+<span class="brand-name">MeduDHAI</span>
+</a>
+<div class="workspace-user" hidden="" id="userNav">
+<span class="environment-pill">Entorno de simulación</span>
+<button class="button button--primary button--small" id="who" type="button"></button>
+<button class="button button--ghost button--small" id="logout" type="button">Cerrar sesión</button>
+</div>
+</header> <div class="product-shell">
+<a class="product-skip-link" href="#workspaceMain">Saltar al contenido del espacio de trabajo</a>
+<aside class="product-sidebar" aria-label="Navegación del área privada">
+  <div class="sidebar-heading"><span class="sidebar-heading__dot"></span><span>ESPACIO DE TRABAJO</span></div>
+  <p class="workspace-nav-hint">Desliza para ver más áreas de trabajo →</p>
+  <nav aria-label="Áreas de trabajo" id="workspaceNav">
+    <p class="sidebar-group">Mi negocio</p>
+    <button type="button" data-view="dashboard" class="active"><span aria-hidden="true">▦</span> Mi inicio</button>
+    <button type="button" data-view="marketplace" data-audience="COMERCIO,ENTIDAD_ADMIN"><span aria-hidden="true">▣</span> Comprar a proveedores</button>
+    <button type="button" data-view="orders"><span aria-hidden="true">▤</span> Pedidos y seguimiento</button>
+    <button type="button" data-view="directory" data-audience="COMERCIO,ANALISTA,ENTIDAD_ADMIN"><span aria-hidden="true">⌘</span> Red comercial</button>
+    <button type="button" data-view="data"><span aria-hidden="true">▧</span> Datos e historial</button>
+    <p class="sidebar-group">Servicios financieros</p>
+    <button type="button" data-view="financing" data-audience="COMERCIO,ANALISTA,ENTIDAD_ADMIN"><span aria-hidden="true">◎</span> Mi financiamiento</button>
+    <button type="button" data-view="finance"><span aria-hidden="true">◇</span> Simulación</button>
+    <button type="button" data-view="risk"><span aria-hidden="true">◈</span> Evaluación y líneas</button>
+    <button type="button" data-view="conditional"><span aria-hidden="true">◫</span> Crédito condicionado</button>
+    <button type="button" data-view="origination"><span aria-hidden="true">↗</span> Ofertas y desembolsos</button>
+    <button type="button" data-view="servicing"><span aria-hidden="true">◷</span> Saldo y devengo</button>
+    <p class="sidebar-group">Operación y cuenta</p>
+    <button type="button" data-view="goods"><span aria-hidden="true">▢</span> Entregas y reintegros</button>
+    <button type="button" data-view="receipts"><span aria-hidden="true">⊞</span> Recepción de abonos</button>
+    <button type="button" data-view="security"><span aria-hidden="true">⌑</span> Verificación y acceso</button>
+  </nav>
+  <div class="sidebar-footer"><span class="sidebar-footer__light"></span><div><strong>Entorno de laboratorio</strong><small>Operaciones crediticias simuladas. V3 no autoriza decisiones.</small></div></div>
+</aside>
+<div class="product-content" id="workspaceMain" tabindex="-1" aria-busy="false">
+  <div class="product-topline">
+  <span id="productBreadcrumb">Mi inicio</span>
+  <div class="product-topline__feedback">
+    <span class="product-topline__meta" id="workspaceModuleStatus" role="status" aria-live="polite" aria-atomic="true">MeduDHAI · Plataforma comercial</span>
+    <button type="button" id="workspaceModuleRetry" class="product-retry" aria-controls="workspaceMain" aria-describedby="workspaceModuleStatus" hidden>Reintentar carga</button>
+  </div>
+</div>
+<section th:replace="~{credistock/fragments/dashboard :: #dashboard}"></section>
+<section th:replace="~{credistock/fragments/orders :: #orders}"></section>
+<section th:replace="~{credistock/fragments/financing :: #financing}"></section>
+<section th:replace="~{credistock/fragments/directory :: #directory}"></section>
+<section th:replace="~{credistock/fragments/data :: #data}"></section>
+<section th:replace="~{credistock/fragments/finance :: #finance}"></section>
+<section th:replace="~{credistock/fragments/risk :: #risk}"></section>
+<!-- Paquete 5: Semáforo y Gamificación -->
+
+<div th:replace="~{credistock/fragments/gamification :: #gamification_frag}"></div>
+
+<section th:replace="~{credistock/fragments/conditional :: #conditional}"></section><section th:replace="~{credistock/fragments/origination :: #origination}"></section><section th:replace="~{credistock/fragments/goods :: #goods}"></section><section th:replace="~{credistock/fragments/servicing :: #servicing}"></section><section th:replace="~{credistock/fragments/receipts :: #receipts}"></section><section th:replace="~{credistock/fragments/marketplace :: #marketplace}"></section>
+<section th:replace="~{credistock/fragments/security :: #security}"></section></div></div></div>
+<div aria-live="polite" hidden="" id="message" role="status"></div>
+</main>
+<div id="toast-container" role="status" aria-live="polite" aria-relevant="additions"></div>
+<!-- Modal Pagar Cuota -->
+<div th:replace="~{credistock/fragments/modals :: #payOverlay}"></div>
+</body>
+</html>
+
+
+
+

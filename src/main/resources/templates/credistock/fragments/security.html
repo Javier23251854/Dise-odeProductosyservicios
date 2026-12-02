@@ -1,0 +1,5 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section class="view" hidden="" id="security"><p class="eyebrow">OPERACIONES SENSIBLES</p><h1>Verifica tu identidad</h1><div class="columns"><form class="card" id="enrollForm"><h2>Configurar autenticador</h2><label>Contraseña actual<input autocomplete="current-password" name="password" required="" type="password"/></label><button>Obtener clave de configuración</button><p class="secret" id="mfaSecret"></p><p class="muted">Registra la clave como TOTP: SHA1, 6 dígitos, 30 segundos. Confirma luego un código.</p></form><form class="card" id="verifyForm"><h2>Confirmar código</h2><label>Código de 6 dígitos<input autocomplete="one-time-code" inputmode="numeric" maxlength="6" name="code" pattern="[0-9]{6}" required=""/></label><button>Verificar</button><p aria-live="polite" id="mfaState"></p><p class="muted">La verificación permite operaciones sensibles durante cinco minutos.</p></form></div></section>
+</body>
+</html>

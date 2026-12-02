@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Panel principal')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Panel operativo</p>
+            <h1>Bienvenido, <span th:text="${usuarioActual}">usuario</span></h1>
+            <p>Cada operación ejecuta los servicios, validaciones y patrones
+                del backend existente.</p>
+        </div>
+        <div class="hero-badge"><span class="status-dot"></span>Sistema disponible</div>
+    </section>
+
+    <div th:replace="~{fragments/messages :: messages}"></div>
+
+    <section class="module-grid">
+        <a class="module-card" th:if="${puedeClientes}" th:href="@{/app/clientes}">
+            <span class="module-icon">👤</span>
+            <div><h2>Clientes</h2><p>Registra y consulta clientes con las reglas del dominio.</p></div>
+            <span class="module-link">Abrir →</span>
+        </a>
+        <a class="module-card" th:if="${puedeClientes}" th:href="@{/app/perfiles}">
+            <span class="module-icon">✓</span>
+            <div><h2>Perfil crediticio</h2><p>Comprueba DNI, empleo, ingresos e historial.</p></div>
+            <span class="module-link">Evaluar →</span>
+        </a>
+        <a class="module-card" th:if="${puedeClientes}" th:href="@{/app/procesos}">
+            <span class="module-icon">⚙</span>
+            <div><h2>Aprobación integral</h2><p>Ejecuta la fachada de solicitud, evaluación y crédito.</p></div>
+            <span class="module-link">Procesar →</span>
+        </a>
+        <a class="module-card" th:if="${puedeCreditos}" th:href="@{/app/creditos}">
+            <span class="module-icon">▣</span>
+            <div><h2>Créditos</h2><p>Consulta por ID, número o estado financiero.</p></div>
+            <span class="module-link">Consultar →</span>
+        </a>
+        <a class="module-card" th:if="${puedePagos}" th:href="@{/app/pagos}">
+            <span class="module-icon">S/</span>
+            <div><h2>Pagos</h2><p>Distribuye el pago entre mora, interés y capital.</p></div>
+            <span class="module-link">Registrar →</span>
+        </a>
+        <a class="module-card" th:if="${puedeMoras}" th:href="@{/app/moras}">
+            <span class="module-icon">!</span>
+            <div><h2>Moras</h2><p>Calcula, actualiza o condona usando Strategy.</p></div>
+            <span class="module-link">Gestionar →</span>
+        </a>
+    </section>
+
+    <section class="technical-card">
+        <div>
+            <p class="eyebrow">Herramientas técnicas</p>
+            <h2>Documentación y pruebas de API</h2>
+            <p>La interfaz convive con REST, Swagger y GraphQL.</p>
+        </div>
+        <div class="button-group">
+            <a class="button button-secondary" target="_blank"
+               th:href="@{/swagger-ui.html}">Abrir Swagger</a>
+            <a class="button button-secondary" target="_blank"
+               th:href="@{/graphiql}">Abrir GraphiQL</a>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

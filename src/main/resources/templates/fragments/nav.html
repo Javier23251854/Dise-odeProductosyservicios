@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="nav">
+    <a class="brand" th:href="@{/app}">
+        <img src="/images/medudhai.jpg" class="brand-mark" alt="MeduDHAI" style="object-fit: cover; background: none; box-shadow: none; padding: 0; border: none;" />
+        <span><strong>MeduDHAI</strong><small>Gestión integral</small></span>
+    </a>
+
+    <button class="menu-toggle" type="button"
+            aria-label="Abrir menú" data-menu-toggle>☰</button>
+
+    <nav class="main-nav" data-main-menu>
+        <a th:href="@{/app}">Inicio</a>
+        <a th:if="${puedeClientes}" th:href="@{/app/clientes}">Clientes</a>
+        <a th:if="${puedeClientes}" th:href="@{/app/perfiles}">Perfil</a>
+        <a th:if="${puedeClientes}" th:href="@{/app/procesos}">Aprobación</a>
+        <a th:if="${puedeCreditos}" th:href="@{/app/creditos}">Créditos</a>
+        <a th:if="${puedePagos}" th:href="@{/app/pagos}">Pagos</a>
+        <a th:if="${puedeMoras}" th:href="@{/app/moras}">Moras</a>
+    </nav>
+
+    <div class="user-area">
+        <div class="user-chip">
+            <span class="status-dot"></span>
+            <span th:text="${usuarioActual}">usuario</span>
+        </div>
+        <form method="post" th:action="@{/logout}">
+            <input type="hidden" th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="button button-ghost" type="submit">Salir</button>
+        </form>
+    </div>
+</header>
+</body>
+</html>
+
+
+
+

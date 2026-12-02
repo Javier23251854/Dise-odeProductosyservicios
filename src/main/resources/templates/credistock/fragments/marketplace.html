@@ -1,0 +1,46 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section id="marketplace" class="view product-market" hidden aria-labelledby="mkpTitle">
+  <header class="product-page-header"><div><span class="product-kicker">COMPRAR / CATÁLOGO B2B</span><h1 id="mkpTitle">Encuentra lo que tu negocio necesita.</h1>
+    <p class="intro">Consulta empresas, productos y ofertas comerciales revisadas.</p></div>
+    <button type="button" id="mkpBack" class="product-soft-action" hidden>← Todos los proveedores</button>
+  </header>
+  <p id="mkpStatus" class="product-data-banner" role="status" aria-live="polite">Consulta de proveedores disponible al iniciar sesión.</p>
+  <div class="product-market-readiness" id="mkpReadiness" aria-live="polite">
+    <span aria-hidden="true" class="product-market-readiness__symbol">✓</span>
+    <p id="mkpReadinessText">Consultando habilitación del comercio.</p>
+    <button id="mkpGoActivation" type="button" class="product-inline-action" hidden>Consultar habilitación comercial ↗</button>
+  </div>
+  <div class="product-market-toolbar">
+    <div><label id="mkpSearchLabel" for="mkpSearch">Buscar empresa</label><input type="search" id="mkpSearch" placeholder="Nombre de la empresa" autocomplete="off"/></div>
+    <div id="mkpCategoryGroup" hidden><label for="mkpCategory">Categoría</label><select id="mkpCategory"><option value="">Todas las categorías</option></select></div>
+    <button type="button" id="mkpClearFilters" class="product-soft-action">Limpiar búsqueda</button>
+    <span id="mkpModeLabel" class="product-market-toolbar__legend">Publicaciones referenciales · sin pagos reales</span>
+  </div>
+  <div id="mkpSuppliersGrid" class="product-supplier-grid" aria-label="Proveedores habilitados"></div>
+  <div id="mkpStoreView" class="product-shop-layout" hidden>
+    <div class="product-shop-main">
+      <div id="mkpBuyerPanel" class="card product-commerce-card">
+        <div><label for="mkpCommerce">Compra para el comercio</label><select id="mkpCommerce"></select><p class="muted" id="mkpCommerceNote"></p></div>
+        <button id="mkpGoDirectory" type="button" class="product-inline-action">Ver perfil comercial ↗</button>
+      </div>
+      <div class="product-section-heading"><span class="product-kicker">PRODUCTOS Y PRESENTACIONES</span><h2 id="mkpCatalogHeading">Catálogo del proveedor</h2></div>
+      <div id="mkpProductsGrid" class="product-products-grid" aria-live="polite" aria-label="Productos del proveedor"></div>
+    </div>
+    <aside id="mkpCartPanel" class="product-cart card" aria-label="Resumen del pedido">
+      <div class="product-cart__heading"><span class="product-kicker">TU SELECCIÓN</span><h2>Preparar pedido</h2><p id="mkpCartCount" class="muted" aria-live="polite">0 productos seleccionados</p></div>
+      <div id="mkpCartItems" class="product-cart__items" aria-live="polite" aria-label="Productos elegidos"><p class="muted">Selecciona un producto para comenzar.</p></div>
+      <div class="product-cart__totals">
+        <div><span>Subtotal aproximado</span><strong id="mkpSubtotal">S/ 0.00</strong></div>
+        <div id="mkpFinanceControls"><label for="mkpContribution">Aporte propio declarado (S/)</label>
+        <input type="number" id="mkpContribution" value="0" min="0" step="0.01" inputmode="decimal"/>
+        <div class="product-cart__total"><span>Restante estimado</span><strong id="mkpFinanceable">S/ 0.00</strong></div></div>
+        <p class="product-footnote" id="mkpCartNote">C4 calculará el monto exacto cuando se guarde el pedido.</p>
+      </div>
+      <button id="mkpCheckout" type="button" class="button button--primary button--full" disabled>Guardar borrador</button>
+      <p class="product-cart__disclaimer">No se envía automáticamente al proveedor ni se genera una obligación crediticia.</p>
+    </aside>
+  </div>
+</section>
+</body>
+</html>

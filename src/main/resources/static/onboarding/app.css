@@ -1,0 +1,241 @@
+
+:root { --p: #0b5f38; --bg: #f9fafb; --text: #1f2937; }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+header { background: white; padding: 1rem 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; }
+.brand { text-decoration: none; font-weight: 700; color: var(--text); }
+.brand span { background: var(--p); color: white; padding: 4px 8px; border-radius: 4px; }
+.badge { background: #d1fae5; color: #065f46; padding: 2px 8px; font-size: 0.8rem; border-radius: 12px; }
+main { max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+.card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); min-width: 0; overflow-wrap: anywhere; }
+.step { display: none; }
+.step.active { display: block; }
+label { display: block; margin-top: 1rem; font-size: 0.9rem; font-weight: 500; }
+input, select { width: 100%; min-width: 0; max-width: 100%; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; }
+button, .button { display: inline-block; background: var(--p); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 1.5rem; text-decoration: none; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+button:disabled { opacity: 0.5; }
+.camera-mock { background: #e5e7eb; height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 8px; margin-top: 1rem; position: relative; }
+.face-guide { border: 2px dashed #9ca3af; border-radius: 50%; width: 100px; height: 130px; margin-bottom: 10px; }
+.muted { color: #6b7280; font-size: 0.875rem; text-align: center; }
+
+.spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--p); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Progress Bar Styles */
+.progress-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: start;
+    gap: 0;
+    margin-bottom: 30px;
+    padding: 0;
+    min-width: 0;
+}
+
+.progress-step {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--line, #e2e8f0);
+    color: var(--muted, #64748b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+
+.progress-step.active {
+    background-color: var(--green-700, #15803d);
+    color: white;
+}
+
+.progress-step-wrapper:has(.progress-step.active) ~ .progress-step-wrapper::before {
+    background-color: var(--line, #e2e8f0);
+}
+.progress-step-wrapper:has(.progress-step.active)::before {
+    background-color: var(--green-700, #15803d);
+}
+
+.wizard-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: calc(100% - 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+.toast {
+    background: #1f2937;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s, transform 0.3s;
+    max-width: min(300px, 100%);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+.toast.error {
+    background: #ef4444;
+}
+.toast.fade-out {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Wrapper to hold circle and label vertically */
+.progress-step-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-width: 0;
+}
+
+/* The connecting line now goes on the wrapper */
+.progress-step-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 15px; /* Half of circle height */
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: var(--line, #e2e8f0);
+    z-index: 0;
+}
+.progress-step-wrapper:first-child::before {
+    display: none;
+}
+
+.step-label {
+    font-size: 11px;
+    color: var(--muted, #64748b);
+    margin-top: 6px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Remove old line rules from progress-step */
+
+/* Hidden controls must remain hidden even when button display is styled. */
+[hidden] { display: none !important; }
+
+/* Six labelled steps must reflow rather than extend past the viewport.
+   On narrow screens the row-based connector no longer represents the sequence;
+   the numbers retain the order and all labels remain visible. */
+@media (max-width: 480px) {
+    header { padding: 0.75rem 1rem; }
+    .wizard-container { margin: 24px auto; padding: 20px; }
+    .progress-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 12px;
+        column-gap: 6px;
+    }
+    .progress-step-wrapper::before { display: none; }
+    .step-label { letter-spacing: 0; }
+    #step1b button.quiet { padding-inline: 0.375rem !important; }
+}
+
+/* H2-E: camera-first capture; upload is the alternate input for the same validation. */
+.identity-camera { margin: 1rem 0; }
+.identity-instruction { font-weight: 700; color: var(--p); }
+.identity-camera-frame { position: relative; overflow: hidden; border-radius: 10px; background: #111827; }
+.identity-camera-frame video { display: block; width: 100%; max-height: 360px; object-fit: contain; }
+.identity-camera-guide { pointer-events: none; position: absolute; inset: 14% 8%; border: 2px dashed #fff; border-radius: 12px; }
+.identity-camera-guide.identity-face-guide { inset: 9% 27%; border-radius: 50%; }
+.identity-camera-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.identity-camera-actions button { flex: 1 1 120px; margin-top: .5rem; padding: .65rem; }
+.identity-previews { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin-top: .75rem; }
+.identity-previews > div { min-width: 0; border: 1px solid #d1d5db; border-radius: 8px; padding: .5rem; font-size: .75rem; }
+.identity-previews img { width: 100%; height: 76px; object-fit: contain; margin-top: .5rem; }
+.identity-previews button { font-size: .75rem; margin-top: .3rem; padding: .35rem; }
+.identity-upload { margin-top: 1rem; padding: .75rem; border: 1px solid #d1d5db; border-radius: 8px; }
+.identity-upload summary { cursor: pointer; font-weight: 600; color: var(--p); }
+.identity-camera [hidden], .identity-camera-frame[hidden] { display: none !important; }
+
+/* H2-E UX — camera-first, institutional green, restrained motion. */
+#basicPhotoPanel:not([hidden]) { animation: identity-enter .32s ease-out both; }
+#step3 h3 { letter-spacing: -.025em; line-height: 1.3; }
+.identity-lab-note { font-size: .79rem; color: #526661; line-height: 1.5; border-left: 3px solid #b7d6c6; padding-left: .75rem; }
+.identity-camera { padding: 1rem; border: 1px solid #cfe1d7; border-radius: 16px; background: linear-gradient(150deg,#f1f8f4,#fff 55%); box-shadow: 0 8px 24px #0b5f3809; }
+.identity-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+.identity-eyebrow { color: #236648; font-size: .68rem; letter-spacing: .12em; font-weight: 800; }
+.identity-count { color: #145a3b; background: #e3f2e8; font-size: .72rem; font-weight: 700; border-radius: 20px; padding: .28rem .6rem; }
+.identity-progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 99px; margin: .8rem 0 1.05rem; appearance: none; background: #e1eae4; overflow: hidden; }
+.identity-progress::-webkit-progress-bar { background: #e1eae4; border-radius: 99px; }
+.identity-progress::-webkit-progress-value { background: linear-gradient(90deg,#0b5f38,#58b582); border-radius: 99px; transition: width .3s ease; }
+.identity-progress::-moz-progress-bar { background: #168052; border-radius: 99px; }
+.identity-instruction { margin: 0 0 .35rem; font-size: 1.12rem; line-height: 1.35; color: #123f2d; }
+.identity-tip { font-size: .85rem; line-height: 1.45; color: #526661; margin: 0 0 .85rem; }
+.identity-camera-placeholder { display: grid; justify-items: center; gap: .45rem; padding: 1.4rem .7rem; min-height: 140px; box-sizing: border-box; text-align: center; background: radial-gradient(ellipse at top,#e2f1e8,#f8faf9 72%); border: 1px dashed #a9c8b7; border-radius: 12px; color: #194e37; align-content: center; }
+.identity-camera-placeholder > span:last-child { color: #526661; font-size: .78rem; }
+.identity-camera-symbol { position: relative; display: block; width: 40px; height: 29px; box-sizing: border-box; border: 2px solid #267652; border-radius: 8px; margin: .3rem 0; }
+.identity-camera-symbol::before { content: ''; position: absolute; width: 13px; height: 13px; border: 2px solid #267652; border-radius: 50%; top: 5px; left: 11px; }
+.identity-camera-symbol::after { content: ''; position: absolute; width: 13px; height: 5px; border-radius: 3px 3px 0 0; background: #267652; left: 5px; top: -6px; }
+.is-opening .identity-camera-symbol { animation: identity-breathe 1.6s ease-in-out infinite; }
+.is-complete .identity-camera-symbol { border: 0; width: 36px; height: 36px; background: #d9eddf; border-radius: 50%; }
+.is-complete .identity-camera-symbol::before { content: '✓'; border: 0; position: static; display: grid; place-items: center; width: 100%; height: 100%; font-size: 1.4rem; font-weight: 700; }
+.is-complete .identity-camera-symbol::after { display: none; }
+.identity-camera-frame { border: 2px solid #88b7a0; border-radius: 14px; box-shadow: 0 0 0 4px #d9eee1; animation: identity-enter .24s ease-out both; }
+.identity-camera-guide { border: 2px solid #e1ffe9; box-shadow: 0 0 0 1px #184c37,0 0 0 120px #0b211c35; transition: inset .24s ease,border-radius .24s ease; overflow: hidden; }
+.identity-camera-guide::after { content: ''; position: absolute; left: 6%;right: 6%;top: 12%;height: 2px; background: linear-gradient(90deg,transparent,#a9ffd0,transparent); animation: identity-scan 3.2s ease-in-out infinite; }
+.identity-camera-actions button,.identity-verify,.identity-slot button { border-radius: 9px; transition: background .18s ease,transform .18s ease,box-shadow .18s ease; }
+.identity-camera-actions button:not(:disabled):hover,.identity-verify:not(:disabled):hover { background: #13734a; transform: translateY(-1px); box-shadow: 0 5px 15px #0b5f3820; }
+.identity-camera-actions button:active:not(:disabled),.identity-verify:active:not(:disabled) { transform: translateY(0); }
+.identity-camera-actions .identity-secondary,.identity-slot button { background: #edf4ef; color: #235d41; border: 1px solid #d3e3d9; box-shadow: none; }
+.identity-camera-actions .identity-secondary:not(:disabled):hover,.identity-slot button:not(:disabled):hover { background: #deeee4; color: #17472f; }
+.identity-camera button:focus-visible,.identity-verify:focus-visible,.identity-upload summary:focus-visible { outline: 3px solid #428e69; outline-offset: 3px; }
+.identity-camera-status,.identity-camera .muted { min-height: 1.2em; font-size: .76rem; text-align: left; margin: .65rem 0; }
+.identity-previews > .identity-slot { background: #fff; min-height: 93px; display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; border-radius: 10px; transition: border-color .2s,background .2s; }
+.identity-slot.is-current { border-color: #37825c; box-shadow: 0 0 0 2px #e0f0e5; }
+.identity-slot.is-ready { border-color: #a5cdb2; background: #f7fcf8; }
+.identity-slot-marker { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #526661; background: #eaf0ec; font-size: .7rem; font-weight: 800; }
+.identity-slot.is-current .identity-slot-marker,.identity-slot.is-ready .identity-slot-marker { color: #fff; background: #167344; }
+.identity-slot strong { font-size: .74rem; line-height: 1.3; }
+.identity-slot-state { color: #526661; font-size: .68rem; }
+.identity-slot.is-ready .identity-slot-state { color: #17613e; font-weight: 700; }
+.identity-slot img { height: 75px; margin: 0; border-radius: 5px; background: #edf2ee; }
+.identity-upload { background: #fafcfb; border-color: #d9e5dd; font-size: .85rem; border-radius: 10px; }
+.identity-upload[open] { animation: identity-enter .18s ease-out; }
+.identity-verify { margin-top: 1rem; min-height: 46px; }
+.identity-verify.is-checking::before { content: ''; display: inline-block; vertical-align: -.12em; width: 12px; height: 12px; margin-right: 8px; border: 2px solid #ffffff55; border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+#biometricStatus.identity-result-pending,#biometricStatus.identity-result-success,#biometricStatus.identity-result-error { padding: .85rem 1rem; border-radius: 10px; border: 1px solid; font-size: .86rem; line-height: 1.5; animation: identity-enter .24s ease-out; }
+#biometricStatus.identity-result-pending { background: #f1f6f3; border-color: #c7ded0; color: #27533f; }
+#biometricStatus.identity-result-success { background: #eaf7ee; border-color: #a9d4b4; color: #155b35; }
+#biometricStatus.identity-result-success::before { content: '✓ '; font-weight: 800; }
+#biometricStatus.identity-result-error { background: #fff8ed; border-color: #e7c990; color: #764b10; }
+@keyframes identity-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes identity-breathe { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes identity-scan { 0%,100% { top: 12%; opacity: .35; } 50% { top: 85%; opacity: .9; } }
+@media(max-width: 400px) { .identity-camera { padding: .65rem; } .identity-previews { gap: .3rem; } .identity-previews > .identity-slot { padding: .35rem; } .identity-slot strong { font-size: .68rem; } }
+@media(prefers-reduced-motion: reduce) {
+    #basicPhotoPanel,#basicPhotoPanel *,#basicPhotoPanel *::before,#basicPhotoPanel *::after,#biometricStatus { animation: none !important; transition: none !important; }
+}
+
+/* H2-E1: individual diagnostic outcomes, no raw OCR text. */
+#biometricStatus.identity-result-success,#biometricStatus.identity-result-error { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* H2-E R02: document guide is the actual crop; coordinates are synchronized with video. */
+.identity-camera-guide:not(.identity-face-guide) { box-sizing: border-box; transition: border-radius .24s ease; }

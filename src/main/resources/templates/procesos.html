@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Aprobación integral')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Patrón Facade</p>
+            <h1>Proceso completo de aprobación</h1>
+            <p>Registra la solicitud, evalúa y, cuando corresponde,
+                crea el crédito y cronograma dentro de una transacción.</p>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/messages :: messages}"></div>
+
+    <section class="two-column">
+        <article class="panel">
+            <div class="panel-header">
+                <div><p class="eyebrow">Solicitud</p><h2>Datos financieros</h2></div>
+            </div>
+
+            <form class="form-grid" method="post"
+                  th:action="@{/app/procesos/credito-completo}"
+                  th:object="${solicitudRequest}">
+                <input type="hidden" th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <label>ID del cliente
+                    <input type="number" min="1" th:field="*{idCliente}">
+                    <small class="field-error" th:errors="*{idCliente}"></small>
+                </label>
+                <label>ID del tipo de crédito
+                    <input type="number" min="1" th:field="*{idTipoCredito}">
+                    <small class="field-error" th:errors="*{idTipoCredito}"></small>
+                </label>
+                <label>ID de la sede
+                    <input type="number" min="1" th:field="*{idSede}">
+                    <small class="field-error" th:errors="*{idSede}"></small>
+                </label>
+                <label>Monto solicitado
+                    <input type="number" min="0.01" step="0.01"
+                           th:field="*{montoSolicitado}">
+                    <small class="field-error" th:errors="*{montoSolicitado}"></small>
+                </label>
+                <label>Plazo en meses
+                    <input type="number" min="1" max="120" th:field="*{plazoMeses}">
+                    <small class="field-error" th:errors="*{plazoMeses}"></small>
+                </label>
+                <label class="full-width">Motivo
+                    <textarea rows="4" th:field="*{motivo}"
+                              placeholder="Capital de trabajo"></textarea>
+                    <small class="field-error" th:errors="*{motivo}"></small>
+                </label>
+
+                <div class="form-actions full-width">
+                    <button class="button button-primary" type="submit">
+                        Ejecutar proceso completo
+                    </button>
+                </div>
+            </form>
+        </article>
+
+        <article class="panel flow-panel">
+            <p class="eyebrow">Flujo ejecutado</p>
+            <ol class="flow-steps">
+                <li><span>1</span>Registrar solicitud</li>
+                <li><span>2</span>Evaluar perfil y reglas</li>
+                <li><span>3</span>Registrar decisión</li>
+                <li><span>4</span>Crear crédito con Factory</li>
+                <li><span>5</span>Generar cronograma</li>
+            </ol>
+        </article>
+    </section>
+
+    <section class="panel result-panel" th:if="${procesoResultado}">
+        <div class="result-title">
+            <span>Resultado de la operación</span>
+            <strong th:text="${procesoResultado.estadoSolicitud}">APROBADA</strong>
+        </div>
+
+        <div class="result-grid">
+            <div class="result-block">
+                <p class="eyebrow">Solicitud</p>
+                <h3 th:text="${'ID ' + procesoResultado.idSolicitud}"></h3>
+                <p th:text="${procesoResultado.mensaje}"></p>
+            </div>
+
+            <div class="result-block" th:if="${procesoResultado.evaluacion}">
+                <p class="eyebrow">Evaluación</p>
+                <h3 th:text="${procesoResultado.evaluacion.decision}"></h3>
+                <p>Puntaje:
+                    <strong th:text="${procesoResultado.evaluacion.puntajeRiesgo}"></strong>
+                </p>
+                <p>Capacidad:
+                    <strong th:text="${'S/ ' + #numbers.formatDecimal(
+                            procesoResultado.evaluacion.capacidadPago, 1, 2)}"></strong>
+                </p>
+            </div>
+
+            <div class="result-block" th:if="${procesoResultado.credito}">
+                <p class="eyebrow">Crédito generado</p>
+                <h3 th:text="${procesoResultado.credito.numeroCredito}"></h3>
+                <p>Monto:
+                    <strong th:text="${'S/ ' + #numbers.formatDecimal(
+                            procesoResultado.credito.montoAprobado, 1, 2)}"></strong>
+                </p>
+                <p>Plazo:
+                    <strong th:text="${procesoResultado.credito.plazoMeses + ' meses'}"></strong>
+                </p>
+            </div>
+
+            <div class="result-block" th:if="${procesoResultado.cronograma}">
+                <p class="eyebrow">Cronograma</p>
+                <h3 th:text="${procesoResultado.cronograma.numeroCuotas + ' cuotas'}"></h3>
+                <p th:text="${procesoResultado.cronograma.estadoCronograma}"></p>
+            </div>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

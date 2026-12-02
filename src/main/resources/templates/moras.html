@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Moras')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Cobranza</p>
+            <h1>Gestión de mora</h1>
+            <p>Calcula mora, procesa cuotas vencidas o condona casos válidos.</p>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/messages :: messages}"></div>
+
+    <section class="action-grid">
+        <article class="panel">
+            <p class="eyebrow">Strategy</p>
+            <h2>Calcular mora de una cuota</h2>
+            <p class="muted">Se selecciona la estrategia fija o porcentual configurada.</p>
+            <form class="inline-form" method="post"
+                  th:action="@{/app/moras/calcular}">
+                <input type="hidden" th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <label>ID de cuota
+                    <input type="number" min="1" name="idCuota" required>
+                </label>
+                <button class="button button-primary" type="submit">Calcular</button>
+            </form>
+        </article>
+
+        <article class="panel">
+            <p class="eyebrow">Regularización</p>
+            <h2>Condonar mora</h2>
+            <p class="muted">Solo se permite sobre una mora generada y sin pagos posteriores.</p>
+            <form class="inline-form" method="post"
+                  th:action="@{/app/moras/condonar}">
+                <input type="hidden" th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <label>ID de mora
+                    <input type="number" min="1" name="idMora" required>
+                </label>
+                <button class="button button-secondary" type="submit">Condonar</button>
+            </form>
+        </article>
+
+        <article class="panel danger-panel">
+            <p class="eyebrow">Proceso general</p>
+            <h2>Actualizar cuotas vencidas</h2>
+            <p class="muted">Ejecuta el mismo método del procesador programado de moras.</p>
+            <form method="post" th:action="@{/app/moras/actualizar}"
+                  data-confirm="¿Procesar todas las cuotas vencidas?">
+                <input type="hidden" th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="button button-danger" type="submit">Procesar vencidas</button>
+            </form>
+        </article>
+    </section>
+
+    <section class="panel result-panel" th:if="${moraResultado}">
+        <div class="result-title">
+            <span>Resultado de mora</span>
+            <strong th:text="${moraResultado.estadoMora}"></strong>
+        </div>
+        <dl class="data-list data-list-grid">
+            <div><dt>ID de mora</dt><dd th:text="${moraResultado.idMora}"></dd></div>
+            <div><dt>ID de cuota</dt><dd th:text="${moraResultado.idCuota}"></dd></div>
+            <div><dt>Número de cuota</dt><dd th:text="${moraResultado.numeroCuota}"></dd></div>
+            <div><dt>Días de atraso</dt><dd th:text="${moraResultado.diasAtraso}"></dd></div>
+            <div><dt>Monto de mora</dt>
+                <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                        moraResultado.montoMora, 1, 2)}"></dd>
+            </div>
+            <div><dt>Saldo de cuota</dt>
+                <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                        moraResultado.saldoPendienteCuota, 1, 2)}"></dd>
+            </div>
+        </dl>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

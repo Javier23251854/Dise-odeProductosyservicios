@@ -1,0 +1,65 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section id="financing" class="view financial-hub" hidden aria-labelledby="finHubTitle">
+  <header class="product-page-header">
+    <div>
+      <span class="product-kicker">MI NEGOCIO / FINANCIAMIENTO</span>
+      <h1 id="finHubTitle">Tus operaciones financieras, sin perder el contexto.</h1>
+      <p class="intro">Cada solicitud nace de un pedido comercial; los estados mostrados vienen de C4.</p>
+    </div>
+    <button type="button" id="finHubRefresh" class="product-soft-action">↻ Consultar C4</button>
+  </header>
+  <div class="financial-hub__disclaimer" role="note">
+    <span aria-hidden="true">◇</span>
+    <p><strong>Entorno de simulación.</strong> Los escenarios y evaluaciones V1/V2 no son aprobaciones bancarias. El Motor V3 sigue sin autorización para decisiones crediticias reales. Un pedido, una oferta aceptada y un pago aplicado son hechos distintos.</p>
+  </div>
+  <p class="product-data-banner" id="finHubDataStatus" role="status" aria-live="polite">Conectando con los módulos financieros…</p>
+  <div class="financial-hub__summary" aria-label="Resumen de operaciones visibles">
+    <article class="financial-hub__metric"><small>Pedidos visibles</small><strong id="finHubOrdersCount">—</strong><span>Origen comercial</span></article>
+    <article class="financial-hub__metric"><small>Escenarios guardados</small><strong id="finHubSimCount">—</strong><span>Simulaciones de cuotas</span></article>
+    <article class="financial-hub__metric"><small>Evaluaciones</small><strong id="finHubEvalCount">—</strong><span>V1/V2 · revisión humana</span></article>
+    <article class="financial-hub__metric"><small>Ofertas registradas</small><strong id="finHubOfferCount">—</strong><span>No equivale a desembolso</span></article>
+  </div>
+  <div class="financial-hub__layout">
+    <div class="financial-hub__main">
+      <section class="card financial-hub__selector" aria-labelledby="finHubScopeTitle">
+        <div class="product-section-heading"><span class="product-kicker">EXPLORA POR OPERACIÓN</span><h2 id="finHubScopeTitle">Sigue un pedido hasta su financiamiento</h2></div>
+        <div class="financial-hub__filters">
+          <label for="finHubCommerce">Comercio
+            <select id="finHubCommerce"><option value="">Selecciona un comercio</option></select>
+          </label>
+          <label for="finHubOrder">Pedido comercial
+            <select id="finHubOrder"><option value="">Selecciona un pedido</option></select>
+          </label>
+        </div>
+        <p id="finHubOrderSummary" class="financial-hub__order-note">Selecciona un pedido para ver su recorrido.</p>
+      </section>
+      <section class="card financial-hub__journey" aria-labelledby="finHubJourneyTitle">
+        <div class="product-section-heading"><span class="product-kicker">TRAZABILIDAD DEL PROCESO</span><h2 id="finHubJourneyTitle">Ruta financiera</h2></div>
+        <div id="finHubJourney" class="financial-hub__steps" aria-live="polite"><p class="muted">Consulta tus operaciones para cargar el recorrido.</p></div>
+      </section>
+    </div>
+    <aside class="financial-hub__side">
+      <section class="card financial-hub__next" aria-labelledby="finHubNextTitle">
+        <span class="product-kicker">SIGUIENTE ACCIÓN</span>
+        <h2 id="finHubNextTitle">Tu próximo paso</h2>
+        <p id="finHubNextDescription">Selecciona una operación para conocer sus siguientes pasos.</p>
+        <button id="finHubPrimaryAction" class="button button--primary button--full" type="button" disabled>Ver mis pedidos</button>
+        <p id="finHubAuthority" class="product-footnote">Las decisiones crediticias corresponden a los operadores autorizados de la entidad.</p>
+      </section>
+      <section class="card financial-hub__services" aria-labelledby="finHubToolsTitle">
+        <span class="product-kicker">SERVICIOS DISPONIBLES</span>
+        <h2 id="finHubToolsTitle">Ir a un módulo</h2>
+        <div class="financial-hub__service-list">
+          <button type="button" id="finHubGoSimulation">◇ Simular cuotas <span>↗</span></button>
+          <button type="button" id="finHubGoRisk">◈ Ver evaluaciones <span>↗</span></button>
+          <button type="button" id="finHubGoOffers">▣ Consultar ofertas <span>↗</span></button>
+          <button type="button" id="finHubGoServicing">◷ Consultar saldos y cortes <span>↗</span></button>
+        </div>
+        <p class="product-footnote">El desglose y las operaciones sensibles permanecen en los módulos existentes.</p>
+      </section>
+    </aside>
+  </div>
+</section>
+</body>
+</html>

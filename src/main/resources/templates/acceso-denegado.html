@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Acceso denegado')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="center-page">
+    <section class="empty-state">
+        <span class="empty-icon">403</span>
+        <p class="eyebrow">Acceso restringido</p>
+        <h1>No tienes permiso para este módulo</h1>
+        <p th:text="${error}">Tu usuario no cuenta con el rol requerido.</p>
+        <a class="button button-primary" th:href="@{/app}">Volver al panel</a>
+    </section>
+</main>
+</body>
+</html>
+

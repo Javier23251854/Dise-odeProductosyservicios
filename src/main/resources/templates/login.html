@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Ingreso')}"></head>
+<body class="login-body">
+<main class="login-shell">
+    <section class="login-visual">
+        <img src="/images/medudhai.jpg" class="login-logo" alt="MeduDHAI" style="object-fit: cover; background: none; box-shadow: none; padding: 0; border: none; border-radius: 11px;" />
+        <p class="eyebrow">Plataforma financiera</p>
+        <h1>Microcréditos con decisiones trazables</h1>
+        <p>Gestiona clientes, evaluaciones, créditos, cronogramas,
+            pagos y mora desde una sola interfaz.</p>
+        <div class="feature-list">
+            <span>✓ Reglas de negocio centralizadas</span>
+            <span>✓ Seguridad por roles</span>
+            <span>✓ Distribución contable de pagos</span>
+            <span>✓ REST, GraphQL y Swagger conectados</span>
+        </div>
+    </section>
+
+    <section class="login-card">
+        <div>
+            <p class="eyebrow">Acceso seguro</p>
+            <h2>Iniciar sesión</h2>
+            <p class="muted">Usa las credenciales configuradas en application.properties.</p>
+        </div>
+
+        <div class="alert alert-error" th:if="${param.error}">
+            <span>!</span><p>Usuario o contraseña incorrectos.</p>
+        </div>
+        <div class="alert alert-success" th:if="${param.logout}">
+            <span>✓</span><p>Sesión cerrada correctamente.</p>
+        </div>
+
+        <form class="stack-form" method="post" th:action="@{/login}">
+            <input type="hidden" th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label>Usuario
+                <input type="text" name="username" autocomplete="username"
+                       required autofocus>
+            </label>
+            <label>Contraseña
+                <input type="password" name="password"
+                       autocomplete="current-password" required>
+            </label>
+            <button class="button button-primary button-wide" type="submit">
+                Ingresar al sistema
+            </button>
+        </form>
+
+        <div class="role-hint">
+            <strong>Roles disponibles</strong>
+            <span>ADMIN · ANALISTA · CAJA · COBRANZA</span>
+        </div>
+    </section>
+</main>
+</body>
+</html>
+
+
+
+
+

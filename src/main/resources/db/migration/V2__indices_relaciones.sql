@@ -1,0 +1,21 @@
+-- Índices de acceso por relaciones; no cambian las reglas del producto.
+CREATE INDEX ix_cronograma_pago_id_credito ON cronograma_pago (id_credito);
+CREATE INDEX ix_cuenta_bancaria_id_cliente ON cuenta_bancaria (id_cliente);
+CREATE INDEX ix_cuota_id_cronograma ON cuota (id_cronograma);
+CREATE INDEX ix_desembolso_id_credito ON desembolso (id_credito);
+CREATE INDEX ix_desembolso_id_cuenta ON desembolso (id_cuenta);
+CREATE INDEX ix_direccion_id_cliente ON direccion (id_cliente);
+CREATE INDEX ix_empleo_id_cliente ON empleo (id_cliente);
+CREATE INDEX ix_evaluacion_credito_id_analista ON evaluacion_credito (id_analista);
+CREATE INDEX ix_garantia_id_credito ON garantia (id_credito);
+CREATE INDEX ix_historial_credito_id_cliente ON historial_credito (id_cliente);
+CREATE INDEX ix_ingreso_id_cliente ON ingreso (id_cliente);
+CREATE INDEX ix_notificacion_cobranza_id_cliente ON notificacion_cobranza (id_cliente);
+CREATE INDEX ix_notificacion_cobranza_id_cuota ON notificacion_cobranza (id_cuota);
+CREATE INDEX ix_pago_id_cuota ON pago (id_cuota);
+CREATE INDEX ix_referencia_personal_id_cliente ON referencia_personal (id_cliente);
+CREATE INDEX ix_regla_evaluacion_id_tipo_credito ON regla_evaluacion (id_tipo_credito);
+CREATE INDEX ix_reprogramacion_id_credito ON reprogramacion (id_credito);
+CREATE INDEX ix_solicitudcredito_idcliente ON solicitudcredito (idcliente);
+CREATE INDEX ix_solicitudcredito_idtipocredito ON solicitudcredito (idtipocredito);
+CREATE INDEX ix_solicitudcredito_idsede ON solicitudcredito (idsede);

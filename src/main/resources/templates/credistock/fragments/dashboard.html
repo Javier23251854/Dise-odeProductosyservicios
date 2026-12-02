@@ -1,0 +1,98 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section id="dashboard" class="view product-dashboard" aria-labelledby="dashHeading">
+  <div class="product-page-header">
+    <div><span class="product-kicker">MI NEGOCIO / RESUMEN</span>
+      <h1 id="dashHeading">Un buen día para hacer negocios.</h1>
+      <p class="intro" id="dashIntro">Tus operaciones, tus pedidos y tus próximos pasos en MeduDHAI.</p>
+    </div>
+    <button type="button" id="dashRefresh" class="product-soft-action">↻ Actualizar datos</button>
+  </div>
+  <div id="dashDataStatus" class="product-data-banner" role="status" aria-live="polite">Cargando información de tu sesión…</div>
+  <div class="product-home-grid">
+    <section class="product-hero" aria-labelledby="dashBusinessName">
+      <span class="product-hero__eyebrow">TU ESPACIO COMERCIAL <span class="product-hero__chip">MeduDHAI B2B</span></span>
+      <h2 id="dashBusinessName">Consultando tu negocio…</h2>
+      <p id="dashBusinessStatus">Verificando tu perfil comercial…</p>
+      <div class="product-hero__selector" id="dashCommercePicker">
+        <label for="dashCommerceSelect">Comercio activo</label>
+        <select id="dashCommerceSelect" aria-label="Elegir comercio para el resumen"></select>
+      </div>
+      <div class="product-hero__action">
+        <div><span class="product-hero__label">TU SIGUIENTE PASO</span>
+          <h3 id="dashNextAction">Preparando recomendaciones…</h3>
+          <p id="dashNextDetails">Las acciones se habilitan de acuerdo con el estado de tu negocio y tus permisos.</p>
+        </div>
+        <div class="product-hero__buttons">
+          <button id="dashActionPrimary" class="button button--gold" type="button">Ir a mi negocio</button>
+          <button id="dashActionSecondary" class="button button--outline-light" type="button">Ver mis pedidos</button>
+        </div>
+      </div>
+    </section>
+    <section class="product-journey card" aria-label="Ruta comercial">
+      <div class="product-section-heading"><span class="product-kicker">CÓMO EMPEZAR</span><h2>Tu ruta en MeduDHAI</h2></div>
+      <ol class="product-step-list" id="dashJourney">
+        <li><span class="product-step-number">01</span><div><strong>Negocio registrado</strong><p>Existe un registro comercial. No acredita identidad real.</p></div><span id="dashStepRegistration" class="product-step-indicator">Por verificar</span></li>
+        <li><span class="product-step-number">02</span><div><strong>Habilitación comercial</strong><p>La entidad valida la representación para operar.</p></div><span id="dashStepValidation" class="product-step-indicator">Pendiente</span></li>
+        <li><span class="product-step-number">03</span><div><strong>Pedido con proveedor</strong><p>Explora productos y crea tu primer borrador.</p></div><span id="dashStepOrders" class="product-step-indicator">Pendiente</span></li>
+      </ol>
+      <p class="product-footnote">La habilitación comercial es distinta del registro y de cualquier aprobación de crédito.</p>
+    </section>
+  </div>
+  <div class="product-section-heading product-section-heading--spread"><div><span class="product-kicker">PANORAMA OPERATIVO</span><h2>Tus indicadores</h2></div><span class="product-minitag">Datos C4 · simulación cuando se indique</span></div>
+  <div class="product-metrics">
+    <article class="product-metric"><span class="product-metric__icon">▤</span><h3>Pedidos visibles</h3><strong id="dashPendingOrders">—</strong><small id="dashOrdersCaption">Estado sujeto a consulta</small></article>
+    <article class="product-metric"><span class="product-metric__icon">◇</span><h3>Disponibilidad simulada</h3><strong id="dashAvailableCredit">—</strong><small id="dashCreditNote">Sujeta a línea vigente</small><div class="progress-bar-bg"><div class="progress-bar-fill" id="dashCreditBar"></div></div><small>Límite de línea: <span id="dashTotalCredit">—</span></small></article>
+    <article class="product-metric"><span class="product-metric__icon">◷</span><h3>Posición de deuda</h3><strong id="dashCurrentDebt">—</strong><small id="dashDebtNote">Solo posición conciliada de C4</small><button type="button" id="dashBtnPay" class="product-inline-action">Ver seguimiento ↗</button></article>
+    <article class="product-metric"><span class="product-metric__icon">◈</span><h3>Próximo capital programado</h3><strong id="dashNextDueAmount">—</strong><small id="dashNextDueDate">Capital posterior al corte; no es una cuota</small></article>
+  </div>
+  <section id="dashQuickActions" class="product-quick" hidden aria-labelledby="dashQuickHeading">
+    <div class="product-section-heading"><span class="product-kicker">ACCESOS DIRECTOS</span><h2 id="dashQuickHeading">¿Qué quieres hacer hoy?</h2></div>
+    <div class="product-quick-grid">
+      <button type="button" id="dashQuickBuy" class="button product-quick-action">Comprar a proveedores</button>
+      <button type="button" id="dashQuickOrders" class="button product-quick-action">Mis pedidos</button>
+      <button type="button" id="dashQuickFinance" class="button product-quick-action">Mi financiamiento</button>
+      <button type="button" id="dashQuickData" class="button product-quick-action">Datos e historial</button>
+    </div>
+    <p class="product-footnote">Los accesos abren las vistas existentes. Las acciones dependen de tus permisos y del estado comercial.</p>
+  </section>
+  <section class="card commerce-profile" id="dashProfile" hidden aria-labelledby="dashProfileHeading">
+    <div class="product-section-heading product-section-heading--spread">
+      <div><span class="product-kicker">MI NEGOCIO</span><h2 id="dashProfileHeading">Tu ficha comercial</h2>
+      <p>Consulta el titular comercial asociado a tu cuenta y mantén al día tus declaraciones económicas.</p></div>
+      <button type="button" class="product-soft-action" id="dashProfileLoad">Consultar ficha</button>
+    </div>
+    <p role="status" aria-live="polite" id="dashProfileStatus">Selecciona tu comercio.</p>
+    <div id="dashProfileBody" hidden>
+      <dl id="dashProfileFields" class="commerce-profile__fields"></dl>
+      <form id="dashProfileForm">
+        <h3>Actualizar información económica</h3>
+        <p class="muted">Deja en blanco lo que no hayas declarado. Escribe 0 si el valor es cero. Estos datos no son ventas verificadas, saldo bancario ni crédito aprobado.</p>
+        <div class="formGrid">
+          <label>Ventas mensuales declaradas (S/)<input name="monthlySales" inputmode="decimal" maxlength="20" autocomplete="off"/></label>
+          <label>Gastos operativos mensuales (S/)<input name="operatingExpenses" inputmode="decimal" maxlength="20" autocomplete="off"/></label>
+          <label>Deuda externa declarada (S/)<input name="externalDebt" inputmode="decimal" maxlength="20" autocomplete="off"/></label>
+          <label>Antigüedad declarada (meses)<input name="businessAgeMonths" inputmode="numeric" maxlength="10" autocomplete="off"/></label>
+        </div>
+        <button type="submit" id="dashProfileSave">Guardar cambios</button>
+      </form>
+      <details><summary>Historial de declaraciones (últimas 20 revisiones)</summary><div id="dashProfileHistory"></div></details>
+      <p class="muted">Los cambios de identidad, titularidad o representación se gestionan por separado. Guardar datos económicos no habilita pedidos ni crédito.</p>
+    </div>
+  </section>
+  <div class="product-bottom-grid">
+    <section class="card product-activity" aria-labelledby="dashActivityHeading">
+      <div class="product-section-heading product-section-heading--spread"><div><span class="product-kicker">ACTIVIDAD RECIENTE</span><h2 id="dashActivityHeading">Tus pedidos</h2></div><button type="button" id="dashSeeOrders" class="product-soft-action">Ver todos ↗</button></div>
+      <div id="dashRecentOrders" class="product-activity__body" aria-live="polite"><p class="muted">Consultando tus operaciones…</p></div>
+    </section>
+    <aside class="card product-knowledge" aria-label="Financiamiento responsable">
+      <span class="product-kicker">CONOCE TU PLATAFORMA</span>
+      <h2>Financia con información clara.</h2>
+      <p>Registra tus pedidos y conoce los escenarios de financiamiento. Ninguna simulación constituye aprobación ni desembolso.</p>
+      <button type="button" id="dashExploreFinance" class="product-inline-action">Explorar mis operaciones financieras ↗</button>
+      <div class="product-knowledge__footer">Motor V3 · En desarrollo, sin decisiones automáticas.</div>
+    </aside>
+  </div>
+</section>
+</body>
+</html>

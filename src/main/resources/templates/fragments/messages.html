@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="messages">
+    <div class="alert alert-success" th:if="${mensaje}" data-alert>
+        <span>✓</span><p th:text="${mensaje}"></p>
+        <button type="button" aria-label="Cerrar" data-alert-close>×</button>
+    </div>
+    <div class="alert alert-error" th:if="${error}" data-alert>
+        <span>!</span><p th:text="${error}"></p>
+        <button type="button" aria-label="Cerrar" data-alert-close>×</button>
+    </div>
+</div>
+</body>
+</html>
+

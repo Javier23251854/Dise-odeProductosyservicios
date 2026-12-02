@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Perfil crediticio')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Preevaluación</p>
+            <h1>Perfil crediticio integral</h1>
+            <p>Ejecuta las validaciones de cliente, DNI, dirección, empleo,
+                ingresos, referencias e historial crediticio.</p>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/messages :: messages}"></div>
+
+    <section class="panel compact-panel">
+        <form class="inline-form" method="get"
+              th:action="@{/app/perfiles/consultar}">
+            <label>ID del cliente
+                <input type="number" min="1" name="idCliente" required placeholder="1">
+            </label>
+            <button class="button button-primary" type="submit">Evaluar perfil</button>
+        </form>
+    </section>
+
+    <section th:if="${perfilResultado}" class="profile-layout">
+        <article class="score-card">
+            <p class="eyebrow">Completitud</p>
+            <div class="score" th:text="${perfilResultado.porcentajeCompletitud + '%'}">100%</div>
+            <h2 th:text="${perfilResultado.nombreCliente}">Cliente</h2>
+            <p th:text="${perfilResultado.codigoCliente}"></p>
+            <span class="status-pill"
+                  th:classappend="${perfilResultado.aptoParaEvaluacion}
+                        ? ' status-positive' : ' status-negative'"
+                  th:text="${perfilResultado.aptoParaEvaluacion}
+                        ? 'APTO PARA EVALUACIÓN' : 'EXPEDIENTE INCOMPLETO'"></span>
+            <div class="progress">
+                <span th:style="'width: ' + ${perfilResultado.porcentajeCompletitud} + '%'"></span>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="check-grid">
+                <div class="check-item"
+                     th:classappend="${perfilResultado.clienteActivo} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.clienteActivo} ? '✓' : '×'"></span>Cliente activo
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.mayorDeEdad} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.mayorDeEdad} ? '✓' : '×'"></span>Mayor de edad
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.dniAptoParaEvaluacion} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.dniAptoParaEvaluacion} ? '✓' : '×'"></span>DNI apto
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.direccionesValidas > 0} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.direccionesValidas > 0} ? '✓' : '×'"></span>Dirección válida
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.empleosValidos > 0} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.empleosValidos > 0} ? '✓' : '×'"></span>Empleo válido
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.ingresosValidos > 0} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.ingresosValidos > 0} ? '✓' : '×'"></span>Ingreso válido
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.referenciasValidas > 0} ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.referenciasValidas > 0} ? '✓' : '×'"></span>Referencia válida
+                </div>
+                <div class="check-item"
+                     th:classappend="${perfilResultado.historialReciente and !perfilResultado.historialRiesgoAlto}
+                            ? ' complete' : ' incomplete'">
+                    <span th:text="${perfilResultado.historialReciente and !perfilResultado.historialRiesgoAlto}
+                            ? '✓' : '×'"></span>Historial aceptable
+                </div>
+            </div>
+
+            <dl class="data-list highlight-data">
+                <div><dt>Ingreso total mensual</dt>
+                    <dd th:text="${'S/ ' + #numbers.formatDecimal(perfilResultado.ingresoTotalMensual, 1, 2)}"></dd>
+                </div>
+                <div><dt>Direcciones válidas</dt><dd th:text="${perfilResultado.direccionesValidas}"></dd></div>
+                <div><dt>Empleos válidos</dt><dd th:text="${perfilResultado.empleosValidos}"></dd></div>
+                <div><dt>Ingresos válidos</dt><dd th:text="${perfilResultado.ingresosValidos}"></dd></div>
+            </dl>
+
+            <div class="observation-list"
+                 th:if="${!perfilResultado.observaciones.isEmpty()}">
+                <h3>Observaciones</h3>
+                <ul>
+                    <li th:each="observacion : ${perfilResultado.observaciones}"
+                        th:text="${observacion}"></li>
+                </ul>
+            </div>
+        </article>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+<section class="view" hidden id="conditional" aria-labelledby="conditionalHeading">
+  <div class="heading">
+    <div><p class="eyebrow">MODELO A · CS-CONDITIONAL-SIM-1</p><h1 id="conditionalHeading">Financiamiento condicionado</h1></div>
+    <button type="button" id="conditionalReload">Actualizar compromisos</button>
+  </div>
+  <p class="intro">El proveedor entrega primero. El comercio confirma las cantidades y la entidad autoriza un pago simulado por tramo. <strong>Ni la aprobación ni la recepción crean deuda.</strong></p>
+  <div class="card"><p class="note">Entorno de simulación académica: no se transfiere dinero ni se garantiza jurídicamente el pago. Las ofertas y créditos anteriores permanecen en «Ofertas y desembolsos».</p></div>
+  <div class="columns">
+    <form class="card" id="conditionalPropose" hidden>
+      <h2>Nuevo compromiso condicionado</h2>
+      <label>Evaluación institucional aprobada<select id="conditionalEvaluation" required></select></label>
+      <p class="note">Debe existir una reserva vigente no utilizada por una oferta histórica. Se requiere autorización posterior de la entidad.</p>
+      <button type="submit">Proponer compromiso</button>
+    </form>
+    <div class="card"><h2>Compromisos visibles</h2><div id="conditionalQueue" aria-live="polite"></div></div>
+  </div>
+  <div id="conditionalDetail" class="card" hidden aria-live="polite"></div>
+  <div id="conditionalGoods" class="card" hidden></div>
+  <div id="conditionalTranches" class="card" hidden></div>
+  <div class="card"><p class="note">Devoluciones posteriores al desembolso: disputa comercial → nota del proveedor → reintegro bancario simulado → ajuste de deuda. Solo el reintegro confirmado reduce el capital.</p></div>
+</section>

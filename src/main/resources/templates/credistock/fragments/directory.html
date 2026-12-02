@@ -1,0 +1,37 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section class="view product-directory" hidden id="directory" aria-labelledby="directoryHeading">
+  <header class="product-page-header">
+    <div>
+      <span class="product-kicker">MI NEGOCIO / RED COMERCIAL</span>
+      <h1 id="directoryHeading">Tu red de comercios y proveedores.</h1>
+      <p class="intro">Consulta el estado de los negocios y proveedores antes de iniciar pedidos. El registro y la revisión documental son pasos distintos.</p>
+    </div>
+    <button id="activationRefresh" type="button" class="product-soft-action">↻ Actualizar estados</button>
+  </header>
+  <p id="activationDataStatus" class="product-data-banner" role="status" aria-live="polite">Consultando estados de C4…</p>
+  <section id="activationPanel" class="card product-activation" aria-labelledby="activationHeading">
+    <div class="product-section-heading product-section-heading--spread">
+      <div>
+        <span class="product-kicker">HABILITACIÓN COMERCIAL</span>
+        <h2 id="activationHeading">Estado de los negocios</h2>
+      </div>
+      <span class="product-minitag" id="activationCount">Por consultar</span>
+    </div>
+    <p class="product-activation__explanation" id="activationDescription">
+      La entidad debe validar la representación comercial antes del primer pedido.
+    </p>
+    <div id="activationQueue" class="product-activation__queue" aria-live="polite"></div>
+    <p class="product-footnote" id="activationPolicyNote">Esta validación de laboratorio no verifica biometría bancaria ni aprueba financiamiento.</p>
+  </section>
+  <div class="product-section-heading"><span class="product-kicker">DIRECTORIO Y OPERACIÓN</span><h2>Comercios y proveedores</h2></div>
+  <div class="columns">
+    <div class="card"><h2>Comercios registrados</h2><div id="commerceList"></div><div id="commerceEditor"></div></div>
+    <div class="card"><h2>Proveedores y convenios</h2><div id="supplierList"></div><div id="supplierEditor"></div></div>
+  </div>
+  <div class="columns"><div class="card" id="bankEditor"></div><div class="card" id="catalogEditor"></div></div>
+  <div class="card" id="sourceEditor"></div>
+  <section class="card" id="realCommercialAdmin" hidden><h2>Gestión documental comercial</h2><p class="product-footnote">Vincular una empresa R08 no la habilita para operar. La cuenta, los convenios y las publicaciones requieren revisión; no se verifica documentación externa automáticamente.</p><p id="realCommercialStatus" role="status" aria-live="polite"></p><p class="product-footnote">Abre el grupo de tareas que necesitas. Al guardar, se consultan nuevamente las versiones vigentes; los cambios no guardados no se conservan.</p><button type="button" id="realCommercialLoad">Consultar vínculos R08</button><div id="realCommercialForms"></div></section>
+</section>
+</body>
+</html>

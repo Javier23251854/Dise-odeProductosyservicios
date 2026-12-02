@@ -1,0 +1,37 @@
+type Query {
+
+    cliente(id: ID!): Cliente
+
+    clientePorCodigo(
+        codigoCliente: String!
+    ): Cliente
+
+    credito(id: ID!): Credito
+
+    creditoPorNumero(
+        numeroCredito: String!
+    ): Credito
+
+    creditosPorEstado(
+        estado: String!
+    ): [Credito!]!
+}
+
+type Cliente {
+    idCliente: ID!
+    codigoCliente: String
+    nombresCompletos: String
+    telefono: String
+    correo: String
+    numeroDni: String
+    estadoCliente: String
+}
+
+type Credito {
+    idCredito: ID!
+    numeroCredito: String
+    montoAprobado: Float
+    plazoMeses: Int
+    estadoCredito: String
+    saldoCapital: Float
+}

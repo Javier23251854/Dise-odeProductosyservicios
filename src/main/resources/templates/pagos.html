@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Pagos')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Caja</p>
+            <h1>Registro y distribución de pagos</h1>
+            <p>El sistema aplica cada importe en orden: mora, interés y capital.</p>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/messages :: messages}"></div>
+
+    <section class="two-column">
+        <article class="panel">
+            <div class="panel-header">
+                <div><p class="eyebrow">Nueva operación</p><h2>Registrar pago</h2></div>
+            </div>
+
+            <form class="form-grid" method="post"
+                  th:action="@{/app/pagos/registrar}"
+                  th:object="${pagoRequest}">
+                <input type="hidden" th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <label>ID de cuota
+                    <input type="number" min="1" th:field="*{idCuota}">
+                    <small class="field-error" th:errors="*{idCuota}"></small>
+                </label>
+                <label>Monto pagado
+                    <input type="number" min="0.01" step="0.01" th:field="*{montoPagado}">
+                    <small class="field-error" th:errors="*{montoPagado}"></small>
+                </label>
+                <label>Medio de pago
+                    <select th:field="*{medioPago}">
+                        <option value="">Seleccionar</option>
+                        <option value="EFECTIVO">EFECTIVO</option>
+                        <option value="TRANSFERENCIA">TRANSFERENCIA</option>
+                        <option value="TARJETA DE DÉBITO">TARJETA DE DÉBITO</option>
+                        <option value="YAPE">YAPE</option>
+                        <option value="PLIN">PLIN</option>
+                    </select>
+                    <small class="field-error" th:errors="*{medioPago}"></small>
+                </label>
+                <label>Número de operación
+                    <input type="text" th:field="*{numeroOperacion}"
+                           placeholder="PAG-2026-0001">
+                    <small class="field-error" th:errors="*{numeroOperacion}"></small>
+                </label>
+                <label class="full-width">Observación
+                    <textarea rows="3" th:field="*{observacion}"
+                              placeholder="Pago recibido en caja"></textarea>
+                    <small class="field-error" th:errors="*{observacion}"></small>
+                </label>
+
+                <div class="form-actions full-width">
+                    <button class="button button-primary" type="submit">Registrar pago</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="panel">
+            <p class="eyebrow">Historial</p>
+            <h2>Consultar pagos</h2>
+
+            <form class="inline-form" method="get"
+                  th:action="@{/app/pagos/cuota}">
+                <label>ID de cuota
+                    <input type="number" min="1" name="idCuota" required>
+                </label>
+                <button class="button button-secondary" type="submit">Consultar</button>
+            </form>
+
+            <div class="separator"><span>o</span></div>
+
+            <form class="form-grid" method="get"
+                  th:action="@{/app/pagos/fechas}">
+                <label>Fecha inicial
+                    <input type="date" name="fechaInicio" required>
+                </label>
+                <label>Fecha final
+                    <input type="date" name="fechaFin" required>
+                </label>
+                <div class="form-actions full-width">
+                    <button class="button button-secondary" type="submit">
+                        Buscar por fechas
+                    </button>
+                </div>
+            </form>
+        </article>
+    </section>
+
+    <section class="payment-result" th:if="${pagoResultado}">
+        <article class="receipt">
+            <div class="receipt-header">
+                <div><p class="eyebrow">Comprobante</p>
+                    <h2 th:text="${pagoResultado.numeroOperacion}"></h2></div>
+                <strong th:text="${pagoResultado.estadoCuota}"></strong>
+            </div>
+
+            <div class="receipt-total">
+                <span>Pago recibido</span>
+                <strong th:text="${'S/ ' + #numbers.formatDecimal(
+                        pagoResultado.montoPagado, 1, 2)}"></strong>
+            </div>
+
+            <dl class="distribution-list">
+                <div><dt>Aplicado a mora</dt>
+                    <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                            pagoResultado.montoAplicadoMora, 1, 2)}"></dd>
+                </div>
+                <div><dt>Aplicado a interés</dt>
+                    <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                            pagoResultado.montoAplicadoInteres, 1, 2)}"></dd>
+                </div>
+                <div><dt>Aplicado a capital</dt>
+                    <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                            pagoResultado.montoAplicadoCapital, 1, 2)}"></dd>
+                </div>
+                <div class="distribution-balance"><dt>Saldo de cuota</dt>
+                    <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                            pagoResultado.saldoPendienteCuota, 1, 2)}"></dd>
+                </div>
+            </dl>
+
+            <div class="receipt-footer">
+                <span th:text="${pagoResultado.medioPago}"></span>
+                <span th:text="${pagoResultado.fechaPago}"></span>
+            </div>
+        </article>
+
+        <article class="panel credit-summary">
+            <p class="eyebrow">Crédito asociado</p>
+            <h2 th:text="${pagoResultado.numeroCredito}"></h2>
+            <dl class="data-list">
+                <div><dt>ID de crédito</dt><dd th:text="${pagoResultado.idCredito}"></dd></div>
+                <div><dt>Estado</dt><dd th:text="${pagoResultado.estadoCredito}"></dd></div>
+                <div><dt>Saldo capital</dt>
+                    <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                            pagoResultado.saldoCapitalCredito, 1, 2)}"></dd>
+                </div>
+            </dl>
+        </article>
+    </section>
+
+    <section class="panel table-panel" th:if="${pagosResultado}">
+        <div class="panel-header">
+            <h2>Historial de pagos</h2>
+            <span th:text="${pagosResultado.size() + ' registros'}"></span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th>Fecha</th><th>Operación</th><th>Cuota</th>
+                    <th>Monto</th><th>Mora</th><th>Interés</th><th>Capital</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="pago : ${pagosResultado}">
+                    <td th:text="${pago.fechaPago}"></td>
+                    <td th:text="${pago.numeroOperacion}"></td>
+                    <td th:text="${pago.idCuota}"></td>
+                    <td th:text="${pago.montoPagado}"></td>
+                    <td th:text="${pago.montoAplicadoMora}"></td>
+                    <td th:text="${pago.montoAplicadoInteres}"></td>
+                    <td th:text="${pago.montoAplicadoCapital}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

@@ -1,0 +1,40 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section class="view product-orders" id="orders" aria-labelledby="ordersHeading">
+  <header class="product-page-header"><div><span class="product-kicker">MI NEGOCIO / TRAZABILIDAD</span><h1 id="ordersHeading">Pedidos y seguimiento.</h1>
+    <p class="intro">Conserva el historial de cada pedido, sus revisiones y los pasos que faltan.</p></div>
+    <button type="button" class="product-soft-action" id="reload">↻ Actualizar</button>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="product-order-layout">
+    <section class="card product-orders-list">
+      <div class="product-section-heading product-section-heading--spread"><div><span class="product-kicker">HISTORIAL REGISTRADO EN C4</span><h2>Mis operaciones</h2></div><div class="product-orders-actions"><button type="button" id="ordersBrowse" class="product-soft-action">Explorar proveedores</button><button type="button" id="ordersNewDraft" class="button button--primary button--small">Borrador manual</button></div></div>
+      <div class="product-order-filters"><div><label for="orderStatusFilter">Estado</label>
+        <select id="orderStatusFilter"><option value="TODOS">Todos</option><option value="BORRADOR">Borradores</option><option value="ENVIADO">Enviados</option><option value="CONFIRMADO">Confirmados</option><option value="SOLICITADO">Con evaluación solicitada</option><option value="RECHAZADO">Rechazados</option></select></div>
+        <div><label for="orderSearch">Buscar pedido</label><input type="search" id="orderSearch" placeholder="Comercio, proveedor o ID"/></div></div>
+      <p id="ordersHeadline" class="muted" role="status" aria-live="polite">Consultando pedidos…</p>
+      <div id="orderList" class="product-order-rows" aria-label="Pedidos registrados"></div>
+    </section>
+    <section class="product-orders-detail"><div class="card product-order-detail" id="detail" tabindex="-1" aria-label="Detalle y acciones del pedido" hidden></div>
+      <div class="card product-order-empty" id="ordersDetailEmpty">
+        <span aria-hidden="true">▤</span><h2>Selecciona un pedido</h2><p>Aquí verás su monto registrado, productos, estado y movimientos de C4.</p>
+      </div>
+    </section>
+  </div>
+  <details id="orderCompose" class="product-order-compose">
+    <summary>Preparar un borrador manual o revisar un pedido existente</summary>
+    <form class="card" id="orderForm">
+      <h2 id="composeTitle">Preparar un pedido</h2>
+      <p class="note">También puedes hacerlo desde Comprar a proveedores. Guardar solo crea un BORRADOR.</p>
+      <div class="formGrid"><label>Comercio<select id="orderCommerce" name="commerceId" required></select></label>
+      <label>Proveedor<select id="orderSupplier" name="supplierId" required></select></label></div>
+      <div id="products"></div>
+      <div class="formGrid"><label>Aporte declarado (S/)<input min="0" name="declaredContribution" required step="0.01" type="number" value="0"/></label>
+      <label>Envío no elegible (S/)<input min="0" name="shipping" required step="0.01" type="number" value="0"/></label></div>
+      <p class="note">Un aporte declarado no equivale a aportación confirmada; la entidad conserva el control.</p>
+      <button id="saveOrder">Guardar borrador</button>
+      <button class="quiet" hidden id="cancelEdit" type="button">Cancelar edición</button>
+    </form>
+  </details>
+</section>
+</body></html>

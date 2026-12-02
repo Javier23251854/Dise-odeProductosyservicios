@@ -1,0 +1,27 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div id="payOverlay" class="modal-overlay">
+        <form id="payForm" class="modal-box">
+            <h2>Registrar Abono</h2>
+            <p class="muted" style="margin-bottom: 20px;">Ingresa los datos de tu transferencia bancaria para que la entidad la concilie con tu deuda vigente.</p>
+            
+            <label>N° de Operación Bancaria (Ref)
+                <input type="text" id="payBankRef" name="bankRef" placeholder="SIM-OPE-123" pattern="SIM-[A-Za-z0-9_-]{1,76}" required>
+            </label>
+            
+            <label>Monto Transferido (S/)
+                <input type="number" id="payAmount" name="amount" min="0.01" step="0.01" required>
+            </label>
+            
+            <label>Fecha de la Transferencia
+                <input type="date" id="payDate" name="valueDate" required>
+            </label>
+            
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="document.getElementById('payOverlay').classList.remove('active')">Cancelar</button>
+                <button type="submit" class="btn-submit">Enviar Comprobante</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

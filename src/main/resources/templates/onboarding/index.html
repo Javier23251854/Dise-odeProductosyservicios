@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Registro - MeduDHAI</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header>
+        <a href="/credistock/index.html" class="brand"><img src="/images/medudhai.jpg" class="brand-mark" alt="MeduDHAI" style="width: 38px; height: 38px; border-radius: 11px; object-fit: cover; background: none; box-shadow: none; padding: 0; border: none;" /> MeduDHAI</a>
+        <span class="badge">Registro de laboratorio</span>
+    </header>
+    <main>
+        <div class="wizard-container card">
+            <h2>Crear tu cuenta de Comercio</h2>
+            <div class="progress-container">
+                <div class="progress-step-wrapper"><div class="progress-step active" id="p_step1" aria-current="step">1</div><span class="step-label">Contacto</span></div>
+                <div class="progress-step-wrapper"><div class="progress-step" id="p_step1b">2</div><span class="step-label">Verificar</span></div>
+                <div class="progress-step-wrapper"><div class="progress-step" id="p_step2">3</div><span class="step-label">Identidad</span></div>
+                <div class="progress-step-wrapper"><div class="progress-step" id="p_step3">4</div><span class="step-label" id="basicStepLabel">Simulación</span></div>
+                <div class="progress-step-wrapper"><div class="progress-step" id="p_step4">5</div><span class="step-label">Negocio</span></div>
+                <div class="progress-step-wrapper"><div class="progress-step" id="p_step5">6</div><span class="step-label">Clave</span></div>
+            </div>
+            
+            <form id="step1" class="step active">
+                <h3>Paso 1: Datos de Contacto</h3>
+                <p role="note">Laboratorio: utiliza únicamente datos ficticios. No introduzcas datos personales, documentos ni imágenes reales.</p>
+                <label>Nombre de tu Comercio <input type="text" id="commerceName" maxlength="100" required></label>
+                <label>Correo Electrónico <input type="email" id="email" maxlength="80" required></label>
+                <label>Entidad habilitada <select id="registrationEntity" required><option value="">Cargando destinos...</option></select></label>
+                <p id="destinationStatus" role="status"></p>
+                <button type="submit" disabled>Continuar</button>
+            </form>
+
+            <form id="step1b" class="step">
+                <h3>Paso 2: Verificación de correo</h3>
+                <p><span id="otpDeliveryText">Consulta el código de laboratorio para </span><strong id="lblEmail"></strong>. Entidad: <strong id="lblEntity"></strong>.</p>
+                
+                <label>Código de Seguridad <input type="text" id="otpCode" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')"></label>
+                <p id="otpError" style="color: red; font-size: 0.9em; display: none;">Código incorrecto.</p>
+                <button type="submit">Verificar Correo</button>
+<div style="display: flex; gap: 10px; margin-top: 10px;">
+    <button type="button" class="quiet" id="btnCorrectContact" style="flex: 1; font-size: 14px; padding: 0.75rem 0.5rem;">Corregir correo</button>
+    <button type="button" class="quiet" id="btnResendOtp" style="flex: 1; font-size: 14px; padding: 0.75rem 0.5rem;">Solicitar nuevo código</button>
+</div>
+                <p class="muted">Solicitar otro código reemplaza las generaciones pendientes del mismo correo. Una sesión que ya avanzó puede permanecer hasta caducar. Solo para laboratorio.</p>
+            </form>
+
+            <form id="step2" class="step">
+                <h3>Paso 3: Representante legal</h3>
+                <label>Nombre Completo <input type="text" id="fullName" maxlength="200" required></label>
+                <label>DNI <input type="text" id="dni" maxlength="8" required pattern="[0-9]{8}"></label>
+                <label>Fecha de Nacimiento <input type="date" id="dob" required></label>
+                <p id="dobError" style="color: red; font-size: 0.85em; display: none; margin-top: 5px;">Debes ser mayor de 18 años.</p>
+                <label>Dirección Física <input type="text" id="address" maxlength="300" required placeholder="Av. Principal 123..."></label>
+                <button type="submit">Continuar a identidad</button>
+            </form>
+
+            <div id="step3" class="step">
+                <h3 id="basicStepTitle">Paso 4: Simulación de identidad</h3>
+                <p>Laboratorio: la modalidad predeterminada es una simulación sin documentos. Si se habilita la comprobación básica, utiliza únicamente imágenes ficticias. Ninguna modalidad acredita identidad real, titularidad ni RENIEC.</p>
+                <div id="basicPhotoPanel" hidden></div>
+                <button id="btnCapture" type="button">Ejecutar simulación de identidad</button>
+                <p id="biometricStatus" role="status" aria-live="polite"></p>
+                <button id="btnContinueSimulation" type="button" hidden>Continuar al perfil comercial</button>
+            </div>
+
+            <form id="step4" class="step">
+                <h3>Paso 5: Perfil comercial</h3>
+                <p>Datos comerciales ficticios de laboratorio. No constituyen una oferta ni aprobación de crédito.</p>
+                <label>RUC del Negocio <input type="text" id="ruc" pattern="[0-9]{11}" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')"></label>
+                <p id="rucError" role="alert" style="display:none;color:red">El RUC debe corresponder al DNI declarado.</p>
+                <label>Rubro de Actividad 
+                    <select id="activity">
+                        <option value="">Selecciona tu rubro...</option>
+                        <option value="Abarrotes y Minimarket">Abarrotes y Minimarket</option>
+                        <option value="Farmacia / Botica">Farmacia / Botica</option>
+                        <option value="Ferretería">Ferretería</option>
+                        <option value="Bazar / Librería">Bazar / Librería</option>
+                        <option value="Restaurante / Cafetería">Restaurante / Cafetería</option>
+                        <option value="Comercio General">Otro Comercio General</option>
+                    </select>
+                </label>
+                <label>Ventas Mensuales Promedio (S/) <input type="text" inputmode="decimal" id="monthlySales" maxlength="20" pattern="[0-9]{1,15}([.][0-9]{1,4})?"></label>
+                <label>Antigüedad del Negocio (Meses) <input type="text" inputmode="numeric" id="businessAgeMonths" maxlength="4" pattern="[0-9]{1,4}"></label>
+
+                  <label>Gastos Operativos Mensuales (S/) <input type="text" inputmode="decimal" id="operatingExpenses" maxlength="20" pattern="[0-9]{1,15}([.][0-9]{1,4})?"></label>
+                  <label>Deuda en Otros Bancos (S/) <input type="text" inputmode="decimal" id="externalDebt" maxlength="20" pattern="[0-9]{1,15}([.][0-9]{1,4})?"></label>
+                  <p class="muted">Importes opcionales: hasta 15 enteros y 4 decimales con punto. Vacío significa no informado; cero es un valor declarado.</p>
+                  <label>Preferencia ficticia de consulta de centrales de riesgo (no se realizará ninguna consulta).
+                      <select id="bureauConsent">
+                          <option value="">No informado</option>
+                          <option value="false">No</option>
+                          <option value="true">Sí (simulado)</option>
+                      </select>
+                  </label>
+
+                <button type="submit">Continuar</button>
+            </form>
+
+                        <form id="step5" class="step">
+                <h3>Paso 6: Seguridad y confirmación</h3>
+                <label>Contraseña <input type="password" id="password" required minlength="12" maxlength="128" placeholder="Mínimo 12 caracteres, números y letras"></label>
+                
+                <!-- Medidor de fuerza -->
+                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; margin-top: 5px; overflow: hidden; display: flex;">
+                    <div id="pw-strength-bar" style="height: 100%; width: 0%; transition: all 0.3s;"></div>
+                </div>
+                <p id="pw-strength-text" style="font-size: 0.8em; color: #64748b; margin-top: 5px; text-align: right;">Fuerza: Ninguna</p>
+                
+                <label>Confirmar Contraseña <input type="password" id="confirmPassword" required minlength="12" maxlength="128"></label>
+                
+                <!-- Checkbox Legal -->
+                <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; margin-top: 25px; margin-bottom: 25px; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                    <input type="checkbox" id="legalConsent" required style="width: 20px; height: 20px; margin-top: 0;">
+                    <span>Confirmo que los datos son ficticios y entiendo que este registro es una simulación de laboratorio, no una aceptación legal acreditada.</span>
+                </label>
+                
+                <p id="passwordError" style="color: red; font-size: 0.9em; display: none; margin-bottom: 15px;"></p>
+                <button type="submit" id="btnFinalize" disabled>Finalizar Registro</button>
+                <p id="uncertainLogin" hidden>Si el registro pudo haberse completado, <a href="/credistock/index.html">consulta el acceso normal</a>. No repitas el registro automáticamente.</p>
+            </form>
+
+<div id="step6" class="step">
+                <h3>¡Cuenta Creada con Éxito!</h3>
+                <p>Cuenta de laboratorio creada. La identidad y la representación comercial son simuladas; no se verificó identidad real ni se acredita cumplimiento legal.</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p>Entidad del registro: <strong id="completedEntity"></strong>.</p>
+                    <a href="/credistock/index.html">Ir al acceso normal con OTP</a>
+                </div>
+            </div>
+            <button type="button" class="quiet" id="btnRestartRegistration" hidden>Reiniciar registro</button>
+        </div>
+    </main>
+    <script src="financial-contract.js"></script>
+    <script src="app.js"></script>
+<div id="toast-container"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

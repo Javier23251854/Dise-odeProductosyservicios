@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Créditos')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Consulta financiera</p>
+            <h1>Créditos</h1>
+            <p>Busca un crédito por identificador, número o estado.</p>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/messages :: messages}"></div>
+
+    <section class="search-grid">
+        <form class="panel search-panel" method="get"
+              th:action="@{/app/creditos/buscar}">
+            <label>ID del crédito
+                <input type="number" min="1" name="idCredito" required>
+            </label>
+            <button class="button button-secondary" type="submit">Buscar por ID</button>
+        </form>
+
+        <form class="panel search-panel" method="get"
+              th:action="@{/app/creditos/buscar}">
+            <label>Número de crédito
+                <input type="text" name="numeroCredito" required
+                       placeholder="CRED-2026-000001">
+            </label>
+            <button class="button button-secondary" type="submit">Buscar por número</button>
+        </form>
+
+        <form class="panel search-panel" method="get"
+              th:action="@{/app/creditos/buscar}">
+            <label>Estado
+                <select name="estado" required>
+                    <option value="">Seleccionar</option>
+                    <option value="APROBADO">APROBADO</option>
+                    <option value="DESEMBOLSADO">DESEMBOLSADO</option>
+                    <option value="REPROGRAMADO">REPROGRAMADO</option>
+                    <option value="CANCELADO">CANCELADO</option>
+                </select>
+            </label>
+            <button class="button button-secondary" type="submit">Listar por estado</button>
+        </form>
+    </section>
+
+    <section class="panel result-panel" th:if="${creditoResultado}">
+        <div class="result-title">
+            <span>Crédito encontrado</span>
+            <strong th:text="${creditoResultado.estadoCredito}"></strong>
+        </div>
+        <dl class="data-list data-list-grid">
+            <div><dt>ID</dt><dd th:text="${creditoResultado.idCredito}"></dd></div>
+            <div><dt>Número</dt><dd th:text="${creditoResultado.numeroCredito}"></dd></div>
+            <div><dt>Monto aprobado</dt>
+                <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                        creditoResultado.montoAprobado, 1, 2)}"></dd>
+            </div>
+            <div><dt>Saldo capital</dt>
+                <dd th:text="${'S/ ' + #numbers.formatDecimal(
+                        creditoResultado.saldoCapital, 1, 2)}"></dd>
+            </div>
+            <div><dt>Plazo</dt><dd th:text="${creditoResultado.plazoMeses + ' meses'}"></dd></div>
+            <div><dt>Fecha</dt><dd th:text="${creditoResultado.fechaAprobacion}"></dd></div>
+        </dl>
+    </section>
+
+    <section class="panel table-panel" th:if="${creditosResultado}">
+        <div class="panel-header">
+            <h2>Créditos encontrados</h2>
+            <span th:text="${creditosResultado.size() + ' registros'}"></span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th>ID</th><th>Número</th><th>Monto</th>
+                    <th>Saldo</th><th>Plazo</th><th>Estado</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="credito : ${creditosResultado}">
+                    <td th:text="${credito.idCredito}"></td>
+                    <td th:text="${credito.numeroCredito}"></td>
+                    <td th:text="${credito.montoAprobado}"></td>
+                    <td th:text="${credito.saldoCapital}"></td>
+                    <td th:text="${credito.plazoMeses}"></td>
+                    <td th:text="${credito.estadoCredito}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
